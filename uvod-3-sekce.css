@@ -363,3 +363,11 @@
 @media (max-width:359px){.u3p .ph__ctas .btn{padding-left:10px;padding-right:10px;font-size:14px;letter-spacing:-.03em}}
 /* velké monitory: menší texty v tmavé kartě a rozcestníku rostou s obrazovkou */
 @media (min-width:2200px){.u3p .ph__card .ph__lead--v p:first-child{font-size:clamp(48px,2.5vw,72px)}.u3p .ph__card .ph__lead--v p+p{font-size:clamp(19px,.95vw,28px)}.u3p .svcidx a{font-size:20px}.zal__in a{font-size:19px}}
+
+/* ---------- adresy v kontaktu na všech stránkách ---------- */
+.kde{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 28px;max-width:470px;margin-top:38px;color:#fff}
+.kde p{display:flex;flex-direction:column;gap:5px;padding-top:14px;border-top:1px solid rgba(255,255,255,.3)}
+.kde span{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#7fb2ff}
+.kde b{font-size:18px;font-weight:500;letter-spacing:-.03em}
+.kde em{font-style:normal;font-size:14px;line-height:1.4;color:rgba(255,255,255,.68)}
+@media (max-width:359px){.kde{grid-template-columns:1fr}}

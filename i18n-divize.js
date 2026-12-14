@@ -306,3 +306,4 @@ Object.assign(window.CLARIX_EN_EXTRA = window.CLARIX_EN_EXTRA || {}, {"Rychlé w
 
 CLARIX_EN_EXTRA["Rychlé weby a e\u2011shopy, kterým rozumí zákazníci, vyhledávače i AI asistenti."] = "Fast websites and online stores that customers, search engines and AI assistants understand.";
 CLARIX_EN_EXTRA["Obrazovky systému a co která část umí"] = "System screens and what each part does";
+Object.assign(CLARIX_EN_EXTRA, {"Praha": "Prague", "Kalifornie": "California", "Otevíráme na jaře 2027": "Opening in spring 2027", "Václavské náměstí 47, Praha 1": "Václavské náměstí 47, Prague 1"});

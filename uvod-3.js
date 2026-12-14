@@ -80,6 +80,8 @@ if (root) {
   new IntersectionObserver(([e]) => run(e.isIntersecting)).observe(root);
 
   requestAnimationFrame(() => root.classList.add('is-in'));
+  /* místní čas na panelech s adresami */
+  const hodiny = () => $$('.u3__at time').forEach(t => { t.textContent = new Intl.DateTimeFormat('cs-CZ', { hour: 'numeric', minute: '2-digit', timeZone: t.dataset.tz }).format(new Date()); }); hodiny(); setInterval(hodiny, 10000);
 
   /* ---------- 3D předmět ---------- */
   try { three = scene3d(canvas, root, still, i => [ths[i]]); root.classList.add('has-3d'); if (running) three.chod(true); } catch (e) { console.warn('Úvod 3: 3D nejde spustit', e); }

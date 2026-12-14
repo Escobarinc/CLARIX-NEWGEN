@@ -18,3 +18,7 @@ window.CLARIX_EN_EXTRA = Object.assign(window.CLARIX_EN_EXTRA || {}, {
 });
 
 Object.assign(window.CLARIX_EN_EXTRA = window.CLARIX_EN_EXTRA || {}, {"Projdeme, co potřebujete, a navrhneme řešení, časový rámec a další postup.":"We go through what you need and propose a solution, a timeline and next steps."});
+
+Object.assign(window.CLARIX_EN_EXTRA, {"Praha": "Prague", "Kalifornie": "California", "Otevíráme na jaře 2027": "Opening in spring 2027", "Václavské náměstí 47, Praha 1": "Václavské náměstí 47, Prague 1"});
+CLARIX_EN_EXTRA["Právě teď"] = "Right now";
+CLARIX_EN_EXTRA["Vybrané projekty"] = "Selected projects";
