@@ -1,0 +1,346 @@
+/* ÚVOD 3 „CLARIX SPACE“ (stránka uvod-3.html), rozložení podle předlohy uživatele:
+   1. nahoře plovoucí lišta s menu přes celou šířku (běžné menu webu, jen jinak oblečené)
+   2. pod ní užší skleněný panel stojící v místnosti: po stranách je vidět stěna, pod ním lesklá podlaha
+   3. v panelu hlavní plocha (nadpis, 3D předmět na podstavci), za ní kytka a police s lampou, vpravo tečky
+   4. dole širší řada karet divizí
+   Vnitřek panelu se měří v em (panel je 100 × 58 em); em se počítá z výšky obrazovky, nejvýš 1 % šířky panelu,
+   takže se celek zmenšuje jako jeden obrázek. 3D předmět a podstavec řídí uvod-3.js. */
+@property --acc{syntax:'<color>';inherits:true;initial-value:#1f6bff}
+@property --acc2{syntax:'<color>';inherits:true;initial-value:#5aa2ff}
+
+/* ---------- horní lišta s menu (jen na této stránce) ---------- */
+.u3p .nav{background:none;padding:12px max(16px,4.6vw) 0}
+.u3p:not(.u3-past) .nav.is-hidden{transform:none}                      /* dokud je vidět úvod, lišta nemizí */
+.u3p .nav__in{height:64px;padding:0 8px 0 26px;border-radius:32px;background:rgba(255,255,255,.9);box-shadow:0 18px 40px -24px rgba(30,60,130,.5),inset 0 0 0 1px #fff}
+.u3p .nav__tag{display:none}
+.u3p .nav__brand img{height:30px;width:auto}
+.u3p .nav__links{flex:1;gap:2px}
+.u3p .nav__links > :first-child{margin-left:auto}
+.u3p .nav__links > .btn{margin-left:auto}
+.u3p .nav__link{height:42px;padding:0 18px;display:flex;align-items:center;border-radius:21px;font-size:15px;transition:background-color .25s}
+.u3p .nav__link span+span{display:none}
+.u3p .nav__link:hover span{transform:none}
+.u3p .nav__link:hover{background:rgba(13,21,48,.06)}
+.u3p .nav__link.is-cur{background:linear-gradient(180deg,#4a92ff,#1f6bff);color:#fff;box-shadow:0 10px 20px -10px rgba(31,107,255,.75)}
+.u3p .nav__link.is-cur::after{display:none}
+.u3p .nav .btn--dark{position:relative;height:48px;padding:0 66px 0 20px;border-radius:24px;background:#fff;color:#0d1530;font-size:15px;box-shadow:inset 0 0 0 1px #eaeef6,0 10px 22px -14px rgba(30,60,130,.5)}
+.u3p .nav .btn--dark:hover{background:#fff}
+.u3p .nav .btn--dark .btn__t{padding-left:27px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231f6bff' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='2.5'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E") 0 50%/19px no-repeat}
+.u3p .nav .btn--dark::after{content:"";position:absolute;right:4px;top:4px;width:52px;height:40px;border-radius:20px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/19px no-repeat,linear-gradient(180deg,#4a92ff,#1f6bff);box-shadow:0 8px 16px -8px rgba(31,107,255,.8)}
+.u3p .nav__burger{background:linear-gradient(180deg,#4b93ff,#1f6bff);border-radius:50%}
+.u3p .mmenu{inset:84px 0 0 0}
+
+@media (min-width:1101px) and (min-height:521px),(min-width:861px) and (min-height:521px) and (orientation:landscape){
+  .hero.u3{padding-top:100px;padding-bottom:14px;justify-content:flex-start}
+  .u3__dock{margin-top:auto}
+}
+
+.hero.u3{--acc:#0f57ff;--acc2:#3c90ff;--ink:#0a1130;position:relative;min-height:100svh;padding:92px 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.2vh,24px);overflow:hidden;background:#eef2fa;color:var(--ink)}
+.u3[data-i="1"]{--acc:#1b9e3e;--acc2:#74d96a;--hue:-88deg}
+.u3[data-i="2"]{--acc:#b81ddb;--acc2:#ee77ff;--hue:70deg}
+.u3[data-i="3"]{--acc:#0c9fb8;--acc2:#62d2e2;--hue:-34deg}
+
+/* projíždění divizí: obal je o tři kroky vyšší než obrazovka, úvod v něm drží nahoře; krok řídí uvod-3.js podle posunu stránky */
+.u3wrap{position:relative;height:calc(100svh + 3 * 62vh)}
+.u3wrap > .hero.u3{position:sticky;top:0;height:100svh}
+.u3 svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- místnost ---------- */
+.u3__room{position:absolute;inset:0;background:#e9eef9}
+/* fotka místnosti od uživatele: stíny okna vlevo, vlny vpravo, lesklá podlaha; je modrá, odstín se otáčí podle divize (--hue) */
+.u3__room::before{content:"";position:absolute;inset:-25% 0 0 0;background:url(img/uvod-3/pozadi-den-1.jpg) 50% 100%/cover no-repeat;filter:hue-rotate(var(--hue,0deg)) saturate(.72);transition:filter .8s}
+.u3__room i{position:absolute;display:block}
+.u3__shaft{display:none;left:-8%;top:-4%;width:36%;height:84%;background:repeating-linear-gradient(98deg,rgba(255,255,255,.85) 0 8%,rgba(255,255,255,0) 8% 13%);transform:skewX(-16deg);filter:blur(16px);opacity:.75;-webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
+/* bledá vlna vlevo dole (na fotce místnosti jsou vlny jen vpravo, předloha je má na obou stranách) */
+.u3__wave{left:0;top:43%;width:21%;height:25.7%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='1'%3E%3Cstop stop-color='%23d3dcf2'/%3E%3Cstop offset='1' stop-color='%23e9eefb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 2C80 6 125 62 200 100H0z' fill='url(%23a)'/%3E%3Cpath d='M0 2C80 6 125 62 200 100' fill='none' stroke='%23fff' stroke-width='2' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;opacity:.8;transition:opacity .9s}
+.u3__floor{left:0;right:0;bottom:0;height:7%;background:linear-gradient(180deg,rgba(246,246,246,0),#f6f6f6)}
+.u3__warm{inset:0;background:radial-gradient(46% 60% at 79% 30%,rgba(255,196,120,.42),rgba(255,214,160,.14) 45%,rgba(255,220,170,0) 72%);opacity:0;transition:opacity .8s}
+.u3.is-lamp .u3__warm{opacity:1}
+
+/* ---------- skleněná deska ---------- */
+.u3__scene{position:relative;z-index:1;perspective:1700px}
+/* odlesk panelu na lesklé podlaze */
+.u3__scene::after{content:"";position:absolute;left:5%;right:5%;top:calc(100% + 4px);height:54px;border-radius:0 0 50% 50%/0 0 100% 100%;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 22%,rgba(255,255,255,.75)),rgba(255,255,255,0));filter:blur(9px);opacity:.75;pointer-events:none;transition:opacity .8s}
+.u3.is-lamp .u3__scene::after{opacity:.25}
+.u3__glass{--w:min(70vw,1420px);--u:min(calc((100svh - 262px) / 58),calc(var(--w) / 100));position:relative;width:var(--w);height:calc(var(--u) * 58);font-size:var(--u);border-radius:6.2em;transform-style:preserve-3d;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  background:linear-gradient(180deg,rgba(236,240,250,.5),rgba(206,215,236,.3) 40%,rgba(214,222,240,.24));
+  box-shadow:inset 0 0 0 .13em rgba(255,255,255,.95),inset 0 0 1.6em .2em rgba(255,255,255,.55),0 3.4em 5em -3em color-mix(in srgb,var(--acc) 22%,rgba(40,58,110,.36))}
+.u3__glass > *{position:absolute}
+/* první panel je skleněná vana: dole má lesklé dno s hranou, na kterém stojí kytka a police; okraj skla má viditelnou tloušťku */
+.u3__glass::after{content:"";position:absolute;left:0;right:0;bottom:0;height:8em;border-radius:0 0 6.2em 6.2em;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,255,255,.42));box-shadow:inset 0 -.12em .5em rgba(255,255,255,.95);transition:opacity .9s}
+.u3.is-lamp .u3__glass::after{opacity:.16}
+
+.u3__plant{left:-5.4em;top:8em;width:21.6em;height:43.2em;clip-path:inset(0 0 0 5.5em);transform:translateZ(.1em);pointer-events:none}
+.u3__plant img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.u3__pf{clip-path:inset(0 0 21.4% 0);transform-origin:47% 78.4%;animation:u3sway 5.6s ease-in-out infinite alternate}
+.u3__pp{clip-path:inset(77.3% 0 0 0)}
+@keyframes u3sway{from{transform:rotate(calc(-1.1deg + var(--lean,0deg))) skewX(-.7deg)}to{transform:rotate(calc(1.1deg + var(--lean,0deg))) skewX(.7deg)}}
+.u3__shelf{right:-2.6em;top:11.4em;width:13.8em;height:40em;clip-path:inset(-9em 2.7em 0 -9em);transform:translateZ(.1em)}
+.u3__shelf img{position:absolute;inset:0;width:100%;height:100%;max-width:none}
+.u3__shelf img.u3__on{opacity:0;transition:opacity .7s}
+.u3.is-lamp .u3__shelf img.u3__on{opacity:1}
+/* lampa: na fotce je zhasnutá i rozsvícená verze police, tlačítko je jen průhledný kruh přes kouli (s ikonou a září) */
+.u3__lamp{position:absolute;left:50.3%;top:9.9%;width:6em;height:6em;margin:-3em 0 0 -3em;border-radius:50%;cursor:pointer;transition:box-shadow .6s}
+.u3__lamp i{position:absolute;inset:-70%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,130,.55),rgba(255,214,150,0));opacity:0;transition:opacity .6s;pointer-events:none}
+.u3__lamp svg{position:absolute;left:50%;top:50%;width:38%;height:38%;margin:-19% 0 0 -19%;stroke-width:1.7;transition:opacity .5s,transform .6s cubic-bezier(.16,1,.3,1)}
+.u3__moon{color:#7f8cae}
+.u3__sun{color:#a8681a;opacity:0;transform:rotate(-60deg) scale(.6)}
+.u3.is-lamp .u3__moon{opacity:0;transform:rotate(60deg) scale(.6)}
+.u3.is-lamp .u3__sun{opacity:1;transform:none}
+.u3__lamp:hover{box-shadow:0 0 0 .3em rgba(255,255,255,.7)}
+.u3__lamp:focus-visible{outline:.2em solid var(--acc);outline-offset:.3em}
+.u3.is-lamp .u3__lamp{box-shadow:0 0 3em .6em rgba(255,198,112,.55),0 0 7em 2em rgba(255,206,130,.28)}
+.u3.is-lamp .u3__lamp i{opacity:1}
+
+/* ---------- okno prohlížeče ---------- */
+.u3__win{left:10.9em;right:9.1em;top:.8em;height:49.5em;transform:translateZ(.2em)}
+.u3__bar{position:absolute;left:0;right:0;top:0;height:4.1em;display:flex;align-items:center;gap:1em;padding:0 1.5em 0 1.8em;border-radius:1.9em 1.9em 1.4em 1.4em;background:#eceef5;box-shadow:inset 0 0 0 .08em #fff,0 .8em 2em -1.2em rgba(30,60,130,.35);color:#39425a;transition:background-color .8s,color .8s}
+.u3__bar svg{width:1.5em;height:1.5em;stroke-width:2}
+.u3__tl{display:flex;gap:.6em}.u3__tl i{width:1em;height:1em;border-radius:50%;background:#ff5f57}.u3__tl i:nth-child(2){background:#febc2e}.u3__tl i:nth-child(3){background:#28c840}
+.u3__nv{display:flex;gap:.3em;padding:.35em .5em;border-radius:.8em;background:rgba(255,255,255,.8)}
+.u3__addr{flex:1;display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:.7em;background:#f8f9fd;font-size:1.26em;font-weight:500;margin:0 5em 0 3em;height:2.1em}
+.u3__addr svg{width:1em;height:1em}
+.u3__bb{display:grid;place-items:center;width:2.6em;height:2.5em;border-radius:.8em;background:rgba(255,255,255,.85)}
+.u3__page{position:absolute;left:0;right:0;top:4.4em;bottom:0;border-radius:2em;background:radial-gradient(42% 60% at 12% 30%,rgba(255,255,255,.75),rgba(255,255,255,0)),linear-gradient(170deg,rgba(241,243,250,.95),rgba(225,230,242,.93) 55%,rgba(219,226,241,.88));box-shadow:inset 0 0 0 .1em rgba(255,255,255,.95),0 1.6em 3.6em -2.2em rgba(40,60,120,.4)}
+.u3__pnav{position:absolute;left:0;right:0;top:1.1em;display:flex;align-items:center;justify-content:space-between;padding:0 2.2em 0 4.2em;font-size:1.26em;font-weight:500;pointer-events:none}
+.u3__pnav img{height:2.1em;width:auto;max-width:none;flex:none;transition:filter .9s}
+.u3__pl{display:flex;align-items:center;gap:2.6em}
+.u3__pl span{display:flex;align-items:center;gap:.35em}
+.u3__pl svg{width:.9em;height:.9em;stroke-width:2.2}
+.u3__pb{display:flex;align-items:center;gap:.5em;padding:.75em 1.3em;border-radius:.95em;background:linear-gradient(180deg,var(--acc2),var(--acc));color:#fff;box-shadow:0 .8em 1.6em -.8em color-mix(in srgb,var(--acc) 80%,transparent)}
+.u3__pb svg{width:1.1em;height:1.1em;stroke-width:2.2}
+.u3__txts{position:absolute;left:0;right:0;top:6em;height:15em;text-align:center}
+.u3__txt{position:absolute;inset:0;opacity:0;transform:translateY(1.2em);transition:opacity .45s,transform .7s cubic-bezier(.16,1,.3,1);pointer-events:none}
+.u3__txt.is-on{opacity:1;transform:none;transition-delay:.18s}
+.u3__txt :is(h1,h2){font-size:5em;font-weight:750;line-height:.96;letter-spacing:-.035em}
+.u3__txt em{display:block;font-style:normal;padding-bottom:.12em;margin-bottom:-.12em;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 72%,var(--acc2)),var(--acc));-webkit-background-clip:text;background-clip:text;color:transparent}
+.u3__txt p{margin-top:.55em;font-size:1.7em;line-height:1.3;letter-spacing:-.01em;color:#47516b}
+
+/* ---------- plovoucí panely ---------- */
+.u3__side{left:6.7em;top:21.6em;width:15.2em;padding:.7em;display:flex;flex-direction:column;gap:.2em;border-radius:1.7em;background:rgba(247,249,254,.93);box-shadow:inset 0 0 0 .08em #fff,0 1.6em 3.4em -1.6em rgba(30,60,130,.4);transform:translateZ(4em);transition:background-color .8s,box-shadow .8s}
+.u3__side a{display:flex;align-items:center;gap:.8em;padding:.78em .95em;border-radius:.85em;font-size:1.34em;font-weight:500;transition:background-color .25s}
+.u3__side a:hover{background:color-mix(in srgb,var(--acc) 9%,transparent)}
+.u3__side svg{width:1.45em;height:1.45em;flex:none}
+.u3__side a.is-cur{background:linear-gradient(90deg,var(--acc2),color-mix(in srgb,var(--acc2) 62%,#fff));color:#fff}
+.u3__proj{right:5.4em;top:21em;width:14.6em;padding:1.3em 1.2em 1.2em;border-radius:1.8em;background:rgba(255,255,255,.88);box-shadow:inset 0 0 0 .08em #fff,0 1.6em 3.4em -1.6em rgba(30,60,130,.4);transform:translateZ(5em);transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.u3__proj:hover{transform:translateZ(7em) translateY(-.3em)}
+.u3__ph{display:flex;justify-content:space-between;gap:.6em}
+.u3__ph b{font-size:1.36em;font-weight:600;line-height:1.2;max-width:6.2em}
+.u3__ph svg{width:1.6em;height:1.6em;flex:none}
+.u3__pi{position:relative;display:block;margin-top:1em;aspect-ratio:16/10;border-radius:1em;overflow:hidden;background:#dfe6f3}
+.u3__pi img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:0 0;opacity:0;transition:opacity .6s}
+.u3__pi img.is-on{opacity:1}
+.u3__dots{right:6.8em;top:36.4em;width:3.9em;padding:1.3em 0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.05em;border-radius:2em;background:rgba(255,255,255,.86);box-shadow:inset 0 0 0 .08em #fff,0 1.2em 2.6em -1.4em rgba(30,60,130,.4);transform:translateZ(3em)}
+.u3__dots button{width:.85em;height:.85em;border-radius:50%;background:color-mix(in srgb,var(--acc) 35%,#fff);cursor:pointer;transition:transform .35s cubic-bezier(.16,1,.3,1),background-color .35s}
+.u3__dots button::before{content:"";position:absolute;width:2.6em;height:1.9em;margin:-.95em 0 0 -1.3em}
+.u3__dots button.is-on{transform:scale(1.45);background:var(--acc)}
+.u3__dots button:focus-visible{outline:.15em solid var(--acc);outline-offset:.25em}
+
+/* ---------- otočný podstavec, předmět, náhledy ---------- */
+.u3__ring{left:51%;top:54.9em;width:40em;height:10.4em;margin:-5.2em 0 0 -20em;transform:translateZ(1em);background:url(img/uvod-3/prstenec.webp) center/100% 100% no-repeat;filter:hue-rotate(var(--hue,0deg)) saturate(1.1);transition:filter .8s;pointer-events:none}
+.u3__thumbs{left:51%;top:46em;display:flex;align-items:center;gap:.9em;transform:translateX(-50%) translateZ(6em)}
+.u3__th{display:grid;place-items:center;width:9.2em;aspect-ratio:372/272;border-radius:1.6em;background:rgba(228,233,245,.94) 50% 58%/142% no-repeat;box-shadow:inset 0 0 0 .08em rgba(255,255,255,.95),0 1.2em 2.4em -1.4em rgba(30,60,130,.5);color:#55607a;cursor:pointer;transition:box-shadow .35s,background-color .35s,transform .4s cubic-bezier(.16,1,.3,1)}
+.u3__th svg{width:3em;height:3em;stroke-width:1.5}
+.u3__th.has-img svg{display:none}
+.u3__th:hover{transform:translateY(-.3em)}
+.u3__th.is-on{background-color:color-mix(in srgb,var(--acc2) 38%,#fff);color:var(--acc);box-shadow:inset 0 0 0 .16em #fff,0 0 0 .14em color-mix(in srgb,var(--acc2) 70%,#fff),0 0 2.6em .5em color-mix(in srgb,var(--acc) 62%,transparent)}
+.u3__th:focus-visible{outline:.2em solid var(--acc);outline-offset:.25em}
+#u3gl{left:51%;top:19.4em;width:80em;height:45.6em;margin-left:-40em;transform:translateZ(2em);pointer-events:none}
+.u3__turn{left:51%;top:26.5em;width:46em;height:20em;margin-left:-23em;transform:translateZ(2.5em);cursor:grab;touch-action:pan-y}
+.u3__turn:active{cursor:grabbing}
+
+/* ---------- řada karet pod panelem: náhled předmětu, název divize a popis; kulatá šipka v rohu náhledu vede na stránku divize ---------- */
+.u3__dock{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;width:min(90vw,1620px);padding:10px 10px 8px;border-radius:36px;background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(236,241,252,.5));box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 22px 40px -28px rgba(40,70,160,.55);transition:background-color .8s,box-shadow .8s}
+.u3__cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,20px);width:100%}
+.u3__card{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,1.2vw,20px);min-height:76px;padding:10px 14px 10px clamp(14px,1.6vw,26px);border-radius:26px;background:rgba(255,255,255,.9);box-shadow:inset 0 0 0 1px #fff,0 14px 30px -22px rgba(30,60,130,.5);color:var(--ink);transition:background .5s,color .4s,box-shadow .5s,transform .5s cubic-bezier(.16,1,.3,1)}
+.u3__card:hover{transform:translateY(-3px)}
+.u3__ic{display:grid;place-items:center;color:var(--acc);transition:color .5s}
+.u3__ic svg{width:clamp(30px,2.7vw,42px);height:auto;stroke-width:1.5}
+.u3__ic svg :is(ellipse,rect,path:first-child){fill:color-mix(in srgb,currentColor 34%,transparent)}
+.u3__ct{display:flex;flex-direction:column;gap:3px;min-width:0}
+.u3__ct b{font-size:clamp(15px,1.16vw,18px);font-weight:650;letter-spacing:-.02em;line-height:1.15;white-space:nowrap}
+.u3__ct span{font-size:clamp(12.5px,.94vw,14.5px);line-height:1.25;color:#5a6379;letter-spacing:-.01em;transition:color .4s}
+.u3__go{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;box-shadow:0 6px 14px -8px rgba(30,60,130,.5),inset 0 0 0 1px #eef1f7;transition:background-color .4s,transform .3s}
+.u3__go:hover{transform:scale(1.14)}
+.u3__go svg{width:15px;height:15px}
+.u3__card.is-on{background:linear-gradient(100deg,var(--acc),color-mix(in srgb,var(--acc) 84%,#0010a0));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 6px color-mix(in srgb,var(--acc2) 22%,transparent),0 6px 34px 2px color-mix(in srgb,var(--acc) 42%,transparent)}
+.u3__card.is-on .u3__ic{color:#fff}
+.u3__card.is-on .u3__ct span{color:rgba(255,255,255,.88)}
+.u3__card.is-on .u3__go{background:var(--acc2);color:#fff;box-shadow:none}
+.u3__card:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.u3__pager{display:flex;gap:8px}
+.u3__pager i{width:16px;height:6px;border-radius:3px;background:color-mix(in srgb,var(--acc) 22%,#fff);transition:width .5s cubic-bezier(.16,1,.3,1),background-color .4s}
+.u3__pager i.is-on{width:40px;background:var(--acc)}
+
+/* ---------- nástup ---------- */
+.u3 :is(.u3__glass,.u3__dock){transition:opacity 1s,translate 1.3s cubic-bezier(.16,1,.3,1),scale 1.3s cubic-bezier(.16,1,.3,1)}
+.js .u3:not(.is-in) .u3__glass{opacity:0;scale:.94;translate:0 30px}
+.js .u3:not(.is-in) .u3__dock{opacity:0;translate:0 26px}
+.u3.is-in .u3__dock{transition-delay:.25s}
+.u3 :is(.u3__side,.u3__proj,.u3__dots,.u3__thumbs){transition:opacity .9s .45s,transform 1.2s cubic-bezier(.16,1,.3,1) .45s}
+.js .u3:not(.is-in) :is(.u3__side,.u3__proj,.u3__dots,.u3__thumbs){opacity:0}
+
+/* ---------- večerní režim: zapíná se lampou (třída .is-lamp na úvodu) ---------- */
+.hero.u3{transition:--acc .7s,--acc2 .7s,color .8s,background-color .8s}
+.u3__night{inset:0;background:#0b1126 url(img/uvod-3/pozadi-vecer.jpg) center/cover no-repeat;opacity:0;transition:opacity .9s}
+.u3__glass::before,.u3__page::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:0;transition:opacity .9s;pointer-events:none}
+.u3__glass::before{background:linear-gradient(158deg,rgba(30,40,78,.78),rgba(13,19,42,.62) 46%,rgba(24,33,66,.74));box-shadow:inset 0 0 0 .13em rgba(150,170,255,.22),inset 0 -1.4em 2.6em color-mix(in srgb,var(--acc) 16%,transparent)}
+.u3__page::before{background:linear-gradient(180deg,rgba(17,23,48,.96),rgba(12,17,38,.9));box-shadow:inset 0 0 0 .1em rgba(150,170,255,.16)}
+.u3 :is(.u3__plant,.u3__shelf img,.u3__shaft,.u3__wave,.u3__floor){transition:filter .9s,opacity .9s}
+.u3__txt p,.u3__dots{transition:color .8s,background-color .8s,box-shadow .8s}
+.hero.u3.is-lamp{--ink:#f3f6ff;background-color:#080c1a}
+.u3.is-lamp .u3__night,.u3.is-lamp .u3__glass::before,.u3.is-lamp .u3__page::before{opacity:1}
+.u3.is-lamp :is(.u3__shaft,.u3__floor){opacity:0}
+.u3.is-lamp .u3__wave{opacity:.14}
+.u3.is-lamp .u3__warm{background:radial-gradient(42% 58% at 88% 22%,rgba(255,190,110,.5),rgba(255,170,90,.16) 42%,rgba(255,170,90,0) 72%)}
+.u3.is-lamp .u3__glass{box-shadow:0 4.4em 7em -3.4em rgba(0,0,0,.7)}
+.u3.is-lamp .u3__page{box-shadow:0 1.6em 4em -2.2em rgba(0,0,0,.7)}
+.u3.is-lamp .u3__plant{filter:brightness(.5) saturate(.85)}
+.u3.is-lamp .u3__shelf img{filter:brightness(.82) saturate(.95)}
+.u3.is-lamp .u3__txt p{color:#b8c2de}
+.u3.is-lamp .u3__bar{background:rgba(24,32,62,.9);color:#c3cbe4;box-shadow:inset 0 0 0 .08em rgba(150,170,255,.16)}
+.u3.is-lamp :is(.u3__nv,.u3__bb,.u3__addr){background:rgba(255,255,255,.09)}
+.u3.is-lamp .u3__pnav img{filter:invert(1) hue-rotate(180deg)}
+.u3.is-lamp :is(.u3__side,.u3__proj){background:rgba(24,32,62,.94);box-shadow:inset 0 0 0 .08em rgba(150,170,255,.18),0 1.6em 3.4em -1.6em rgba(0,0,0,.8)}
+.u3.is-lamp .u3__side a:hover{background:rgba(255,255,255,.08)}
+.u3.is-lamp .u3__dots{background:rgba(26,34,64,.9);box-shadow:inset 0 0 0 .08em rgba(150,170,255,.2)}
+.u3.is-lamp .u3__th{background-color:rgba(26,34,66,.94);color:#a9b3d0;box-shadow:inset 0 0 0 .08em rgba(150,170,255,.18),0 1.2em 2.4em -1.4em rgba(0,0,0,.8)}
+.u3.is-lamp .u3__th.is-on{background-color:rgba(40,51,96,.98);color:var(--acc2);box-shadow:inset 0 0 0 .08em rgba(150,170,255,.25),0 0 0 .24em var(--acc2),0 0 2.4em .2em color-mix(in srgb,var(--acc) 55%,transparent)}
+.u3.is-lamp .u3__dock{background:linear-gradient(180deg,rgba(26,34,66,.7),rgba(14,20,44,.65));box-shadow:inset 0 0 0 1px rgba(150,170,255,.18),0 22px 40px -28px rgba(0,0,0,.8)}
+.u3.is-lamp .u3__card:not(.is-on){background:rgba(22,30,58,.9);box-shadow:inset 0 0 0 1px rgba(150,170,255,.14)}
+.u3.is-lamp .u3__card:not(.is-on) .u3__ct span{color:#a9b3d0}
+.u3.is-lamp .u3__card:not(.is-on) .u3__ic{color:var(--acc2)}
+.u3.is-lamp .u3__card:not(.is-on) .u3__go{background:#2a3566;box-shadow:0 0 0 1px rgba(150,170,255,.3)}
+.u3.is-lamp .u3__pager i:not(.is-on){background:rgba(255,255,255,.18)}
+
+/* ---------- menší obrazovky ---------- */
+@media (max-width:1100px){
+  .u3p .nav__links{justify-content:flex-end}
+  .u3__ct b{white-space:normal}
+  .u3__go{width:30px;height:30px}
+}
+/* mobilní podoba: telefony, telefon naležato a tablet na výšku */
+@media (max-width:860px),(max-height:520px),(max-width:1100px) and (orientation:portrait){
+  .hero.u3{padding:86px 8px 12px;justify-content:flex-start;gap:10px}
+  .u3p .nav{padding:10px 8px 0}.u3p .nav__in{height:56px;padding:0 6px 0 18px}
+  .u3p .nav__links{justify-content:flex-end}
+  .u3__dock{width:100%}
+  .u3__scene{perspective:none}
+  .u3__glass{--u:min(calc((100vw - 16px) / 52),calc((100svh - 250px) / 66));--w:calc(var(--u) * 52);height:calc(var(--u) * 66);border-radius:4em;transform:none}
+  .u3__plant,.u3__shelf,.u3__side,.u3__proj,.u3__pnav,.u3__nv,.u3__bb{display:none}
+  .u3__bar{height:5em;border-radius:2em;padding:0 1.6em}.u3__tl i{width:1.3em;height:1.3em}.u3__addr{font-size:1.9em;margin:0 0 0 .6em}
+  .u3__page{top:5.8em}
+  .u3__dots{right:1.6em;top:31em;width:4.6em;padding:1.6em 0;gap:1.5em;transform:none}
+  .u3__dots button{width:1.2em;height:1.2em}
+  .u3__win{left:1.3em;right:1.3em;top:1.3em;height:auto;bottom:1.3em}
+  .u3__page{border-radius:2.8em}
+  .u3__txts{top:4.4em;height:22em}
+  .u3__txt{padding:0 2.4em}
+  .u3__txt :is(h1,h2){font-size:4.5em}
+  .u3__txt p{font-size:2.3em;margin-top:.7em}
+  #u3gl{left:5em;top:25.5em;width:42em;height:32em;margin-left:0}
+  .u3__turn{left:6em;top:29em;width:40em;height:22em;margin-left:0}
+  .u3__ring{top:49.5em;width:38em;height:12.7em;margin:-6.35em 0 0 -19em}
+  .u3__win{top:1.3em}
+  .u3__dock{width:100%;padding:8px 8px 8px;border-radius:26px}
+  .u3__cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .u3__card{grid-template-columns:minmax(0,1fr) auto;min-height:52px;padding:9px 8px 9px 14px;border-radius:18px;gap:8px}
+  .u3__go{width:30px;height:30px}
+  .u3__ct b{font-size:15px;white-space:normal}.u3__ct span,.u3__ic{display:none}
+  .u3__thumbs{top:55em;gap:1.4em;transform:translateX(-50%);-webkit-box-reflect:unset}
+  .u3__th{width:10.4em;border-radius:2.2em}
+  .u3__glass{transform-style:flat}.u3__win{transform:none}.u3__turn,.u3__dots,.u3__thumbs{z-index:5}      /* na telefonu bez prostorových vrstev, jinak okno překryje náhledy a tečky */
+}
+@media (prefers-reduced-motion:reduce){.u3 *,.u3{transition:none!important;animation:none!important}}
+
+/* ---------- prostor podle předlohy (počítač): místnost, panel s vlastní podlahou a oknem spolu sedí na jednom obzoru ---------- */
+@media (min-width:1101px) and (min-height:521px),(min-width:861px) and (min-height:521px) and (orientation:landscape){
+  .hero.u3{--w:min(74vw,1900px);--u:min(calc((100svh - 250px) / 61.5),calc(var(--w) / 100));--hz:calc(92px + var(--u) * 50.3);--iw:max(100vw,calc(var(--hz) * 2.376));--bok:calc(50vw - var(--u) * 50)}
+  .u3__glass{--u:inherit;width:calc(var(--u) * 100);height:calc(var(--u) * 58)}
+  /* zeď: z fotky se bere jen levá část se světlem z okna, vpravo je čistá zeď a jedna vlna na každé straně */
+  .u3__room{background:#e6ebf7}
+  .u3__room::before{inset:0 0 auto 0;height:var(--hz);background:linear-gradient(90deg,rgba(231,236,247,0) 24%,#e7ecf7 46%,#dfe6f5),url(img/uvod-3/pozadi-den-1.jpg) 0 calc(var(--hz) - var(--iw) * .421)/var(--iw) auto no-repeat;filter:hue-rotate(var(--hue,0deg)) saturate(.8)}
+  .u3__floor{top:var(--hz);bottom:0;height:auto;background:linear-gradient(180deg,rgba(246,246,246,0) 62%,#f6f6f6),linear-gradient(180deg,rgba(222,228,241,.5),rgba(240,243,250,.35)),url(img/uvod-3/pozadi-den-1.jpg) 0 100%/var(--iw) calc((100svh - var(--hz)) / .252) no-repeat}
+  .u3__wave,.u3__shaft,.u3__floor{filter:hue-rotate(var(--hue,0deg)) saturate(.85)}
+  .u3__wave,.u3__shaft{display:block;transform:none;-webkit-mask-image:none;mask-image:none;opacity:1;height:auto;bottom:calc(100svh - var(--hz))}
+  .u3__wave{left:0;top:calc(92px + var(--u) * 29);width:calc(var(--bok) + var(--u) * 8)}
+  .u3__shaft{left:auto;right:0;top:calc(92px + var(--u) * 8);width:calc(var(--bok) + var(--u) * 5);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 100' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='1' y2='0'%3E%3Cstop stop-color='%23e3eafa'/%3E%3Cstop offset='1' stop-color='%23cfdaf3'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 100C58 88 96 14 200 1V100z' fill='url(%23a)'/%3E%3Cpath d='M0 100C58 88 96 14 200 1' fill='none' stroke='%23fff' stroke-width='2.5' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+  /* panel: uvnitř je stín (proto vypadá hluboký), dole vlastní lesklá podlaha */
+  .u3__glass{background:linear-gradient(180deg,#e4eaf9 0,#d3dcf0 34%,#bcc8e2 86.7%,transparent 86.8%);
+    box-shadow:inset 0 0 0 .14em #fff,inset 0 .2em 1.2em rgba(255,255,255,.95),inset 0 -.2em 1em rgba(255,255,255,.9),inset .5em 0 1.4em -.3em rgba(255,255,255,.9),inset -.5em 0 1.4em -.3em rgba(255,255,255,.9),0 0 1.4em rgba(255,255,255,.85),0 3.6em 4.4em -3em color-mix(in srgb,var(--acc) 26%,rgba(50,66,120,.4))}
+  .u3__glass::after{height:13.25%;opacity:1;background:
+    radial-gradient(7.5em 1.5em at 4.6em .9em,rgba(58,68,104,.5),rgba(58,68,104,0)),
+    radial-gradient(9em 1.2em at 94.6em .5em,rgba(58,68,104,.42),rgba(58,68,104,0)),
+    linear-gradient(112deg,rgba(255,255,255,0) 9%,rgba(255,255,255,.8) 15% 21%,rgba(255,255,255,0) 30%),
+    linear-gradient(68deg,rgba(255,250,240,0) 72%,rgba(255,251,243,.85) 80% 86%,rgba(255,250,240,0) 94%),
+    linear-gradient(180deg,#bfc7da 0,#d3d9e8 34%,#e9edf7);
+    box-shadow:inset 0 -.14em 0 #fff,inset 0 -.5em .9em rgba(255,255,255,.95),inset 0 .1em .3em rgba(90,105,150,.35)}
+  /* okno: světlo z okna dopadá i na stránku */
+  .u3__bar{border-radius:2em;background:linear-gradient(90deg,#e6e3e9,#dfe2ec 40%,#dde2ef);box-shadow:inset 0 0 0 .08em rgba(255,255,255,.9),0 .5em 1.2em -.7em rgba(40,55,100,.4)}
+  .u3__addr{background:#ebeef7}
+  .u3__nv,.u3__bb{background:#eef0f7}
+  .u3__page{background:linear-gradient(100deg,rgba(232,236,247,.28),rgba(219,225,240,.82) 46%,rgba(212,220,238,.93)),url(img/uvod-3/pozadi-den-1.jpg) 0 6%/175% auto no-repeat #dfe5f2;box-shadow:inset 0 0 0 .1em rgba(255,255,255,.9),0 1.4em 2.6em -1.2em rgba(40,55,105,.5)}
+  /* předmět stojí celý volně na prstenci, náhledy jsou až pod ním, na spodní hraně panelu */
+  #u3gl{top:21.1em;width:67.2em;height:38.3em;margin-left:-33.6em}
+  .u3__ring{top:51em;width:37em;height:9em;margin:-4.5em 0 0 -18.5em}
+  .u3__turn{top:27em;height:23em}
+  .u3__thumbs{top:54.8em}
+  .u3__th{width:7.4em;border-radius:1.4em}
+  .u3__side{background:linear-gradient(160deg,rgba(240,243,250,.95),rgba(222,228,242,.9));box-shadow:inset 0 0 0 .1em rgba(255,255,255,.85),0 1.4em 2.6em -1em rgba(40,55,105,.45)}
+  .u3__proj{background:linear-gradient(160deg,rgba(246,248,253,.96),rgba(230,235,247,.93))}
+  .u3__thumbs::before{content:"";position:absolute;inset:40% 8% -30%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc) 34%,transparent),transparent);z-index:-1;pointer-events:none}
+  .u3__dock{background:linear-gradient(180deg,rgba(240,243,252,.85),rgba(231,236,250,.8))}
+  /* tlačítko konzultace: bílá pilulka a vedle samostatná modrá šipka */
+  .u3p .nav .btn--dark{height:48px;padding:0 64px 0 0;background:none;box-shadow:none}
+  .u3p .nav .btn--dark:hover{background:none}
+  .u3p .nav .btn--dark .btn__t{height:44px;line-height:44px;padding:0 20px 0 48px;border-radius:22px;background-color:#fff;background-position:20px 50%;box-shadow:inset 0 0 0 1px #eef1f8,0 8px 18px -10px rgba(30,60,130,.45)}
+  .u3p .nav .btn--dark .btn__t span+span{left:48px}
+  .u3p .nav .btn--dark::after{top:1px;right:2px;width:54px;height:46px;border-radius:17px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"),linear-gradient(160deg,#2f8bff,#0a43f5)}
+  .u3p .nav__link.is-cur{background:linear-gradient(160deg,#2f86ff,#0a43f5)}
+  /* večer */
+  .u3.is-lamp .u3__shaft,.u3.is-lamp .u3__wave{opacity:.07}
+  .u3.is-lamp .u3__glass{background:none;box-shadow:inset 0 0 0 .13em rgba(150,170,255,.25),0 4.4em 7em -3.4em rgba(0,0,0,.7)}
+  .u3.is-lamp .u3__glass::after{opacity:.13}
+  .u3.is-lamp .u3__page{background:#10173200}
+  .u3.is-lamp :is(.u3__side,.u3__proj){background:rgba(24,32,62,.95)}
+  .u3.is-lamp .u3__bar{background:rgba(24,32,62,.95)}
+  .u3.is-lamp :is(.u3__nv,.u3__bb,.u3__addr){background:rgba(255,255,255,.09)}
+  .u3.is-lamp .u3__dock{background:linear-gradient(180deg,rgba(26,34,66,.7),rgba(14,20,44,.65))}
+}
+
+/* ---------- propojení malého obrázku s panelem divize (po najetí) ---------- */
+.u3__spoj{--c:#0f57ff;position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .2s}
+.u3__spoj.is-on{opacity:1}
+.u3__spoj[data-i="1"]{--c:#1b9e3e}.u3__spoj[data-i="2"]{--c:#b81ddb}.u3__spoj[data-i="3"]{--c:#0c9fb8}
+.u3__spoj svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 0 7px color-mix(in srgb,var(--c) 65%,transparent))}
+.u3__spoj path{fill:none;stroke-linecap:round}
+.u3__spoj .a{stroke:var(--c);stroke-width:3;stroke-dasharray:1 1;stroke-dashoffset:1}
+.u3__spoj .b{stroke:#fff;stroke-width:3;stroke-dasharray:.1 1.1;stroke-dashoffset:.1;opacity:0}
+.u3__spoj circle{fill:#fff;stroke:var(--c);stroke-width:3;transform-box:fill-box;transform-origin:center}
+.u3__spoj .k{scale:0}
+.u3__spoj.is-on .a{animation:u3spoj .45s cubic-bezier(.4,0,.2,1) forwards}
+.u3__spoj.is-on .b{animation:u3svetlo 1.5s .45s linear infinite}
+.u3__spoj.is-on .k{animation:u3bod .3s .36s cubic-bezier(.2,1.4,.4,1) forwards}
+.u3__spoj b{position:absolute;left:0;top:0;padding:8px 14px;border-radius:10px;background:var(--c);color:#fff;font-size:15px;font-weight:500;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;box-shadow:0 10px 24px -12px var(--c)}
+@keyframes u3spoj{to{stroke-dashoffset:0}}
+@keyframes u3svetlo{0%{stroke-dashoffset:.1;opacity:.95}100%{stroke-dashoffset:-1;opacity:.95}}
+@keyframes u3bod{to{scale:1}}
+.u3__th.is-spoj[data-i],.u3__card.is-spoj[data-i]{--c:#0f57ff;box-shadow:inset 0 0 0 1px #fff,0 0 0 3px var(--c),0 0 26px 2px color-mix(in srgb,var(--c) 45%,transparent)}
+.u3__th.is-spoj[data-i="1"],.u3__card.is-spoj[data-i="1"]{--c:#1b9e3e}.u3__th.is-spoj[data-i="2"],.u3__card.is-spoj[data-i="2"]{--c:#b81ddb}.u3__th.is-spoj[data-i="3"],.u3__card.is-spoj[data-i="3"]{--c:#0c9fb8}
+@media (prefers-reduced-motion:reduce){.u3__spoj .a{stroke-dashoffset:0}.u3__spoj .k{scale:1}}
+
+/* telefon naležato: okno vlevo, divize vedle něj */
+@media (max-height:520px){
+  .hero.u3{flex-direction:row;align-items:center;justify-content:center;gap:18px;padding:76px 18px 10px}
+  .u3__glass{--u:calc((100svh - 88px) / 66)}
+  .u3__dock{flex:0 1 420px;width:auto;margin:0}
+}
+
+/* měsíček (ve dne) a sluníčko (večer) na lampě se každých 15 sekund otočí, zvětší a od lampy odejde vlna, aby si vypínače každý všiml */
+.u3__lamp svg{animation:u3otoc 15s cubic-bezier(.45,0,.2,1) -11.2s infinite}
+.u3__lamp::after{content:"";position:absolute;inset:0;border-radius:50%;pointer-events:none;box-shadow:0 0 0 .28em var(--vlna,#3c82ff),0 0 1.6em .3em var(--vlna,#3c82ff);opacity:0;animation:u3vlna 15s ease-out -11.2s infinite}
+.u3.is-lamp .u3__lamp{--vlna:#ffb84a}
+.u3__moon{--c1:#7f8cae;--c2:#0f57ff}.u3__sun{--c1:#a8681a;--c2:#ff8a00}
+@keyframes u3otoc{0%,84%{rotate:0deg;scale:1;color:var(--c1)}88%{scale:1.75;color:var(--c2)}94%{rotate:360deg;scale:1.75;color:var(--c2)}98%,100%{rotate:360deg;scale:1;color:var(--c1)}}
+@keyframes u3vlna{0%,85%{opacity:0;scale:1}87%{opacity:.95;scale:1}92%{opacity:0;scale:1.75}92.1%{opacity:0;scale:1}93%{opacity:.8;scale:1}98%,100%{opacity:0;scale:1.75}}
+.u3__lamp:hover svg,.u3__lamp:hover::after{animation-play-state:paused}

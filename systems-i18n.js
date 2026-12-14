@@ -1,0 +1,2 @@
+/* CLARIX Systems: anglické texty pro spojenou stránku */
+window.CLARIX_EN_EXTRA = Object.assign(window.CLARIX_EN_EXTRA || {}, { "CLARIX CRM: vše v jednom": "CLARIX CRM: all in one", "Na míru": "Custom-built", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Divize CLARIX": "CLARIX divisions", "Potřebujete víc? Postavíme to na míru.": "Need more? We will build it for you." });
