@@ -364,9 +364,9 @@
   .u3.is-lamp .u3__adr{background:linear-gradient(158deg,#1e284e,#0f1630 46%,#18214a);box-shadow:inset 0 0 0 .13em rgba(150,170,255,.25),0 2.4em 4em -2em rgba(0,0,0,.7)}
   .u3.is-lamp .u3__ap{color:#b8c2de}.u3.is-lamp :is(.u3__adr svg,.u3__ak){color:var(--acc2)}
 }
-/* Silicon Valley: jednou za 10 sekund objede rámeček panelu svítící linka */
+/* oba panely s adresami: jednou za 10 sekund objede rámeček svítící linka */
 @property --uhel{syntax:"<angle>";inherits:false;initial-value:0deg}
 @media (min-width:1240px) and (min-height:600px){
-  .u3__adr--2::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;padding:.3em;background:conic-gradient(from var(--uhel),transparent 0 62%,color-mix(in srgb,var(--acc) 35%,transparent) 76%,var(--acc) 92%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:u3linka 10s linear 3.2s infinite}
+  .u3__adr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;padding:.3em;background:conic-gradient(from var(--uhel),transparent 0 62%,color-mix(in srgb,var(--acc) 35%,transparent) 76%,var(--acc) 92%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:u3linka 10s linear 3.2s infinite}
 }
 @keyframes u3linka{0%{--uhel:0deg;opacity:0}2%{opacity:1}26%{opacity:1}30%{--uhel:420deg;opacity:0}100%{--uhel:420deg;opacity:0}}
