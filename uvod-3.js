@@ -142,6 +142,9 @@ function scene3d(canvas, root, still, thumbs) {
         else this.v.currentTime = 0;
         this.v.play().catch(() => { this.hraje = false; }); }, stop() { if (this.hraje) { this.hraje = false; this.v.pause(); } } }); };
   const prehraj = k => filmy.forEach(f => f.stav === k ? f.start() : f.stop());
+  /* náš znak na zadní straně přístroje (notebook, monitor): w = šířka, x y z = místo v modelu, dívá se dozadu */
+  const znak = (kam, w, x, y, z) => { const zn = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.141), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })); zn.position.set(x, y, z); zn.rotation.y = Math.PI; zn.visible = false; kam.add(zn);
+    tex.load('img/uvod-3/znak.svg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); zn.material.map = t; zn.material.needsUpdate = true; zn.visible = true; draw(); }); };
   /* Systems: notebook s vaším CRM. Tvar: „Macbook Pro ProledXDR 4K“, autor Adreamyouvehadbefore (sketchfab.com/Adreamyouvehadbefore), licence CC BY 4.0;
      upraveno: bez loga, popisků kláves a drobných dílů, vlastní tmavý materiál, na displeji naše obrazovka */
   const notebook = g => { const hlinik = new THREE.MeshPhysicalMaterial({ color: '#34373f', roughness: .34, metalness: .85, clearcoat: .3, clearcoatRoughness: .3 }), cerna = new THREE.MeshPhysicalMaterial({ color: '#05070d', roughness: .12, clearcoat: 1 }),
@@ -149,8 +152,7 @@ function scene3d(canvas, root, still, thumbs) {
     const M = { Telo: hlinik, Viko: hlinik, Paluba: hlinik, Spodek: hlinik, Klavesy: klavesy, Klavesnice_Vana: vana, Pant: vana, Displej: cerna, Reproduktor: seda, Trackpad: podlozka }; let viko = null;
     g.traverse(m => { if (!m.isMesh) return; if (M[m.name]) m.material = M[m.name]; if (m.name === 'Displej') viko = m.parent; });
     if (viko) { const pl = new THREE.Mesh(new THREE.PlaneGeometry(.3435, .2245)); pl.position.set(0, .1218, .0021); viko.add(pl); obrazovka(pl, ['crm', 0], true);
-      const zn = new THREE.Mesh(new THREE.PlaneGeometry(.034, .0388), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })); zn.position.set(0, .122, -.0047); zn.rotation.y = Math.PI; viko.add(zn);      // na víku je náš znak
-      tex.load('img/uvod-3/znak.svg', t => { t.colorSpace = THREE.SRGBColorSpace; zn.material.map = t; zn.material.needsUpdate = true; draw(); }); }
+      znak(viko, .034, 0, .122, -.0047); }      // na víku je náš znak
     return g; };
   /* Growth: sloupce postupně vyrostou, ukazatel na nejvyšším se plní a po křivce letí k cíli světýlka (noví zákazníci). Po chvíli se vše sníží a roste znovu. h = výška 0–1 */
   let rust = null;
@@ -179,6 +181,7 @@ function scene3d(canvas, root, still, thumbs) {
       else if (m.material.name === 'Accent_Blue') m.material = line;                 // svítící linky berou barvu divize
       else if (m.material.name === 'Glass_Clear') m.material = sklo; });
     if (i === 1) rozhybejRust(g.scene);
+    if (i === 2) znak(g.scene, .15, 0, .73, -.1345);      // monitor: znak uprostřed zad, nad stojanem
     place(O[i], g.scene, .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
   Promise.all(vlastni).then(ok => { if (ok.every(Boolean)) return;
     loader.load(NAHRADA.url, g => { ok.forEach((have, i) => { if (have) return; const piv = g.scene.getObjectByName(NAHRADA.piv[i]); if (!piv) { done(); return; }
