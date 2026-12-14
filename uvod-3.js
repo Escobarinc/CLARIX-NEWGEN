@@ -142,9 +142,9 @@ function scene3d(canvas, root, still, thumbs) {
         else this.v.currentTime = 0;
         this.v.play().catch(() => { this.hraje = false; }); }, stop() { if (this.hraje) { this.hraje = false; this.v.pause(); } } }); };
   const prehraj = k => filmy.forEach(f => f.stav === k ? f.start() : f.stop());
-  /* náš znak na zadní straně přístroje (notebook, monitor): w = šířka, x y z = místo v modelu, dívá se dozadu */
-  const znak = (kam, w, x, y, z) => { const zn = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.141), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })); zn.position.set(x, y, z); zn.rotation.y = Math.PI; zn.visible = false; kam.add(zn);
-    tex.load('img/uvod-3/znak.svg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); zn.material.map = t; zn.material.needsUpdate = true; zn.visible = true; draw(); }); };
+  /* náš znak na předmětech: w = šířka, x y z = místo v modelu, naklon = sklon plochy, vpredu = na přední straně (jinak se dívá dozadu) */
+  const znak = (kam, w, x, y, z, naklon = 0, vpredu = false) => { const zn = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.141), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })); zn.position.set(x, y, z); zn.rotation.set(-naklon, vpredu ? 0 : Math.PI, 0); zn.renderOrder = vpredu ? 1 : 0; zn.visible = false; kam.add(zn);
+    tex.load('img/uvod-3/znak.svg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); zn.material.map = t; zn.material.needsUpdate = true; zn.visible = true; if (hotovo) snaps(); draw(); }); return zn; };
   /* Systems: notebook s vaším CRM. Tvar: „Macbook Pro ProledXDR 4K“, autor Adreamyouvehadbefore (sketchfab.com/Adreamyouvehadbefore), licence CC BY 4.0;
      upraveno: bez loga, popisků kláves a drobných dílů, vlastní tmavý materiál, na displeji naše obrazovka */
   const notebook = g => { const hlinik = new THREE.MeshPhysicalMaterial({ color: '#34373f', roughness: .34, metalness: .85, clearcoat: .3, clearcoatRoughness: .3 }), cerna = new THREE.MeshPhysicalMaterial({ color: '#05070d', roughness: .12, clearcoat: 1 }),
@@ -159,13 +159,14 @@ function scene3d(canvas, root, still, thumbs) {
   const rozhybejRust = g => { const n = k => g.getObjectByName(k), ZEM = .13, sl = [1, 2, 3].map(i => ({ telo: n('Pillar_' + i), vrch: n('Precision_cap_' + i), v: [.33, .55, .76][i - 1] }));
     const pas = n('Rising_clear_glass_ribbon'), cil = n('Target_light'), kruh = n('Target_ring'), sklicko = n('Tall_pillar_smoked_insert');
     if (sl.some(x => !x.telo || !x.vrch) || !pas || !cil || !kruh) return;
+    const zn = znak(g, .078, 0, .5, .192, 0, true);      // malý znak na prostředním sloupci, jede nahoru s ním
     const P = pas.geometry.attributes.position, KUS = 22, bod = Array.from({ length: KUS }, () => [0, 0, 0, 0]);                       // střed křivky podle jejího tvaru
     for (let i = 0; i < P.count; i++) { const b = bod[Math.min(KUS - 1, Math.max(0, Math.floor((P.getX(i) + .61) / 1.15 * KUS)))]; b[0] += P.getX(i); b[1] += P.getY(i); b[2] += P.getZ(i); b[3]++; }
     const dr = new THREE.CatmullRomCurve3(bod.filter(b => b[3]).map(b => new THREE.Vector3(b[0] / b[3], b[1] / b[3], b[2] / b[3] + .02)).concat(new THREE.Vector3(.51, .97, .2)));
     const koule = new THREE.SphereGeometry(.021, 20, 14), svetla = Array.from({ length: 6 }, () => { const m = new THREE.Mesh(koule, line); m.visible = false; g.add(m); return m; });
     const dilky = Array.from({ length: 8 }, (_, i) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(.052, .019), line); m.position.set(.385, .437 + i * .031, .2035); g.add(m); return m; });
     const C0 = new THREE.Vector3(.51, .97, .17), jdi = x => { x = Math.min(1, Math.max(0, x)); return x * x * (3 - 2 * x); }, pruz = x => { x = Math.min(1, Math.max(0, x)); const q = x - 1; return 1 + 2.4 * q * q * q + 1.4 * q * q; };
-    const nastav = (h, letu, puls) => { sl.forEach((x, i) => { x.telo.scale.y = h[i]; x.telo.position.y = ZEM * (1 - h[i]); x.vrch.position.y = -x.v * (1 - h[i]); });
+    const nastav = (h, letu, puls) => { sl.forEach((x, i) => { x.telo.scale.y = h[i]; x.telo.position.y = ZEM * (1 - h[i]); x.vrch.position.y = -x.v * (1 - h[i]); }); zn.position.y = ZEM + .37 * h[1]; zn.scale.setScalar(.3 + .7 * Math.min(1, h[1]));
       const t = h[2], y = v => ZEM + (v - ZEM) * t; if (sklicko) { sklicko.scale.y = t; sklicko.position.y = ZEM * (1 - t); } pas.scale.y = t; pas.position.y = ZEM * (1 - t);
       dilky.forEach((m, i) => { m.position.y = y(.437 + i * .031); m.scale.y = t; m.visible = i < Math.round((t - .3) / .7 * 8); });
       const dy = -(C0.y - ZEM) * (1 - t); kruh.position.y = dy; const k = 1 + puls * .45; cil.scale.setScalar(k); cil.position.set(C0.x * (1 - k), C0.y * (1 - k) + dy, C0.z * (1 - k));
@@ -182,6 +183,7 @@ function scene3d(canvas, root, still, thumbs) {
       else if (m.material.name === 'Glass_Clear') m.material = sklo; });
     if (i === 1) rozhybejRust(g.scene);
     if (i === 2) znak(g.scene, .15, 0, .73, -.1345);      // monitor: znak uprostřed zad, nad stojanem
+    if (i === 3) { znak(g.scene, .2, .09, .56, -.1285, .171); znak(g.scene, .1, -.39, .41, .0995, .171); znak(g.scene, .062, .47, .396, .1955, .14, true); }      // záda tabletu, záda telefonu, prostřední dlaždice
     place(O[i], g.scene, .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
   Promise.all(vlastni).then(ok => { if (ok.every(Boolean)) return;
     loader.load(NAHRADA.url, g => { ok.forEach((have, i) => { if (have) return; const piv = g.scene.getObjectByName(NAHRADA.piv[i]); if (!piv) { done(); return; }
