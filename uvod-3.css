@@ -394,3 +394,5 @@
   .u3 .u3__adr--2{top:16.8em}
   .js .u3:not(.is-in) .u3__adr--1{translate:calc(100% + 2em) 0}
 }
+/* úvod: panely s adresami (Praha, Silicon Valley) schované na přání; vrátit = smazat toto pravidlo. Adresy zůstávají v kontaktu dole. */
+.u3 .u3__adr{display:none!important}
