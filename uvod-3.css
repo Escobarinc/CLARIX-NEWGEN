@@ -255,7 +255,7 @@
 
 /* ---------- prostor podle předlohy (počítač): místnost, panel s vlastní podlahou a oknem spolu sedí na jednom obzoru ---------- */
 @media (min-width:1101px) and (min-height:521px),(min-width:861px) and (min-height:521px) and (orientation:landscape){
-  .hero.u3{--w:min(74vw,1900px);--u:min(calc((100svh - 250px) / 61.5),calc(var(--w) / 100));--hz:calc(92px + var(--u) * 50.3);--iw:max(100vw,calc(var(--hz) * 2.376));--bok:calc(50vw - var(--u) * 50)}
+  .hero.u3{--w:min(74vw,1900px);--u:min(calc((100svh - 114px) / 72.5),calc(var(--w) / 100));--hz:calc(92px + var(--u) * 50.3);--iw:max(100vw,calc(var(--hz) * 2.376));--bok:calc(50vw - var(--u) * 50)}
   .u3__glass{--u:inherit;width:calc(var(--u) * 100);height:calc(var(--u) * 58)}
   /* zeď: z fotky se bere jen levá část se světlem z okna, vpravo je čistá zeď a jedna vlna na každé straně */
   .u3__room{background:#e6ebf7}
@@ -445,3 +445,8 @@
 @keyframes hkblik{0%{filter:none}92%{filter:brightness(1.35) hue-rotate(-8deg)}96%{filter:none}}
 @keyframes hkglitch{0%{transform:none}88%{transform:translate(3px,-2px) skewX(-6deg)}92%{transform:translate(-3px,1px)}96%{transform:none}}
 @media (prefers-reduced-motion:reduce){.hk.is-on,.hk__hlava,.hk__celist,.hk__zor,.hk__t{animation:none}.hk__sk{transition:none}}
+
+/* nižší obrazovky (13" notebooky): karty divizí a tečky se zmenšují spolu s oknem (--k nastavuje uvod-3.js), takže celek vypadá stejně, jen menší */
+@media (min-width:1101px) and (min-height:521px),(min-width:861px) and (min-height:521px) and (orientation:landscape){
+  .u3__cards,.u3__pager{zoom:var(--k,1)}
+}

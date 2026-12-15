@@ -60,6 +60,10 @@ if (root) {
   [ths, cards].forEach(l => l.forEach((e, i) => { e.addEventListener('pointerenter', v => v.pointerType === 'mouse' && spoj(i)); e.addEventListener('pointerleave', () => spoj(-1));
     e.addEventListener('focus', () => e.matches(':focus-visible') && spoj(i)); e.addEventListener('blur', () => spoj(-1)); }));
 
+  /* ---------- měřítko karet: na nižších obrazovkách se karty zmenší ve stejném poměru jako okno ---------- */
+  const meritko = () => { const u = glass.offsetWidth / 100; root.style.setProperty('--k', Math.max(.62, Math.min(1, u / 11)).toFixed(3)); };
+  meritko(); addEventListener('resize', meritko);
+
   /* ---------- lampa ---------- */
   let lampOn = false;
   lamp.addEventListener('click', () => { lampOn = !lampOn; root.classList.toggle('is-lamp', lampOn); lamp.setAttribute('aria-pressed', lampOn);
