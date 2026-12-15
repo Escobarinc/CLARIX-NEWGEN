@@ -219,9 +219,9 @@
     "Web a aplikace pro podepisování smluv na dálku. Podepisující dostane odkaz, ověří telefon SMS kódem, podepíše se prstem nebo myší a podpis potvrdí PINem. Výsledkem je podepsané PDF s auditním protokolem.": "A website and app for signing contracts remotely. The signer gets a link, verifies their phone with an SMS code, signs with a finger or mouse and confirms with a PIN. The result is a signed PDF with an audit trail.",
     "Ochrana osobních údajů": "Privacy policy",
     "© 2026 CLARIXDeveloper Studio": "© 2026 CLARIX<br>Developer Studio",
-    "Q9-Dimensions s.r.o.Nerudova 209/10, 118 00 Praha 1": "Q9-Dimensions s.r.o.<br>Nerudova 209/10, 118 00 Prague 1",
-    "IČO 29648441DIČ CZ29648441": "Company ID 29648441<br>VAT CZ29648441",
-    "Městský soud v Prazespisová značka C 450097": "Municipal Court in Prague<br>file no. C 450097",
+    "CLRX Solutions s.r.o.Příčná 1892/4, 110 00 Praha 1": "CLRX Solutions s.r.o.<br>Příčná 1892/4, 110 00 Prague 1",
+    "IČO 30267293": "Company ID 30267293",
+    "Městský soud v Prazespisová značka C 459328": "Municipal Court in Prague<br>file no. C 459328",
   };
   Object.assign(EN, window.CLARIX_EN_EXTRA || {});
   const META = {

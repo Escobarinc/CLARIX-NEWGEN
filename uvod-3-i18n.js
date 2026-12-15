@@ -1,5 +1,7 @@
 /* Úvod 3: anglické texty, které jinde na webu nejsou */
 window.CLARIX_EN_EXTRA = Object.assign(window.CLARIX_EN_EXTRA || {}, {
+  "Rozsvítit": "Light on",
+  "Zhasnout": "Light off",
   "Systémy a software na míru": "Custom systems <em>and software</em>",
   "CRM a ERP, firemní software, mobilní aplikace, integrace a AI.": "CRM and ERP, business software, mobile apps, integrations and AI.",
   "Marketing, který přivádí zákazníky": "Marketing that <em>brings customers</em>",

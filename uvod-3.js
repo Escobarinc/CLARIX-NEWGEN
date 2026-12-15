@@ -64,6 +64,34 @@ if (root) {
   let lampOn = false;
   lamp.addEventListener('click', () => { lampOn = !lampOn; root.classList.toggle('is-lamp', lampOn); lamp.setAttribute('aria-pressed', lampOn);
     lamp.setAttribute('aria-label', document.documentElement.lang === 'en' ? (lampOn ? 'Turn evening mode off' : 'Turn evening mode on') : (lampOn ? 'Vypnout večerní režim' : 'Zapnout večerní režim')); if (still && three) three.draw(); });
+  /* řetízek u lampy: kliknutím nebo zatažením dolů se lampa rozsvítí / zhasne. Dá se chytit, natáhnout a rozhoupat do stran
+     (pružina), pak se zase uklidní a houpe se sám. Po načtení jednou cukne, aby bylo vidět, že se za něj dá tahat. */
+  const retez = $('.u3__retez'), rv = retez && retez.querySelector('.u3__rv');
+  if (retez) {
+    let y = 0, vy = 0, a = 0, va = 0, tah = null, bezi = false, posl = 0;
+    const em = () => parseFloat(getComputedStyle(retez).fontSize) || 12;
+    const kresli = () => { retez.style.transform = `rotate(${a.toFixed(2)}deg)`; rv.style.transform = `translateY(${y.toFixed(1)}px)`; };
+    const klid = () => { retez.style.animation = ''; retez.style.transform = ''; rv.style.transform = ''; bezi = false; };
+    const krok = t => { const dt = Math.min(2.5, (t - posl) / 16.7 || 1); posl = t;
+      if (!tah) { vy += -y * .16 * dt; vy *= Math.pow(.8, dt); y += vy * dt; va += -a * .045 * dt; va *= Math.pow(.965, dt); a += va * dt; }
+      kresli();
+      if (!tah && Math.abs(y) < .2 && Math.abs(vy) < .05 && Math.abs(a) < .25 && Math.abs(va) < .05) { klid(); return; }
+      requestAnimationFrame(krok); };
+    const pust = () => { if (!bezi) { bezi = true; retez.style.animation = 'none'; posl = performance.now(); requestAnimationFrame(krok); } };
+    const cukni = (sila = 1) => { vy += 6 * sila; va += (Math.random() < .5 ? -1 : 1) * 1.6 * sila; pust(); };
+    retez.addEventListener('pointerdown', e => { if (still) return; e.preventDefault(); retez.setPointerCapture(e.pointerId);
+      tah = { x: e.clientX, y: e.clientY, t: performance.now(), px: e.clientX, pt: performance.now(), dal: 0 }; pust(); });
+    retez.addEventListener('pointermove', e => { if (!tah) return; const E = em(), dx = e.clientX - tah.x, dy = Math.max(0, e.clientY - tah.y);
+      tah.dal = Math.max(tah.dal, Math.hypot(dx, dy));
+      y = 2.4 * E * (1 - Math.exp(-dy / (2.4 * E)));                         // čím víc táhneš, tím víc se brání
+      a = Math.max(-28, Math.min(28, -dx / (10 * E) * 57.3));
+      const t = performance.now(); va = (-(e.clientX - tah.px) / (10 * E) * 57.3) / Math.max(1, (t - tah.pt) / 16.7); tah.px = e.clientX; tah.pt = t; });
+    const konec = () => { if (!tah) return; const E = em(), natazeno = y > .8 * E, klik = tah.dal < 6; tah = null; vy = natazeno ? -2 : 0;
+      if (natazeno || klik) { lamp.click(); if (klik) cukni(); } };
+    retez.addEventListener('pointerup', konec); retez.addEventListener('pointercancel', () => { tah = null; });
+    retez.addEventListener('click', e => { if (still) lamp.click(); });
+    if (!still) setTimeout(() => cukni(1.2), 2600);
+  }
 
   /* ---------- myš: náklon skla, kytka; tažení: roztočení podstavce ---------- */
   let mx = 0, my = 0, mx0 = 0, my0 = 0, rot = .3, vel = 0, drag = null; const TOC = Math.PI * 2 / 24;      // jedna otáčka za 24 s
@@ -242,7 +270,7 @@ function scene3d(canvas, root, still, thumbs) {
     if (i === 1) { dily(g.scene).forEach(o => { if (o.name === 'Oval_ceramic_foundation') { o.scale.y = .62; o.position.y = .13 * (1 - .62); } }); rozhybejRust(g.scene); }      // Growth: nižší kulatý podstavec (ztenčí se zespodu, sloupce stojí dál na jeho horní ploše)
     if (i === 2) { monitorStojan(g.scene); znak(g.scene, .15, 0, .73 - NOHA, PRED + (-.1345 - PRED) * TENKY); }      // monitor: znak uprostřed zad, nad stojanem
     if (i === 3) { tenciDok(g.scene); znak(g.scene, .062, .47, .396 - DOK, .1955, .14, true); iphone(g.scene); ipad(g.scene); }      // záda tabletu, prostřední dlaždice; místo obecného telefonu iPhone
-    place(O[i], g.scene, .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
+    place(O[i], g.scene, nb ? .6 : .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
   Promise.all(vlastni).then(ok => { if (ok.every(Boolean)) return;
     loader.load(NAHRADA.url, g => { ok.forEach((have, i) => { if (have) return; const piv = g.scene.getObjectByName(NAHRADA.piv[i]); if (!piv) { done(); return; }
       piv.removeFromParent(); piv.traverse(m => { if (m.isMesh) m.material = Array.isArray(m.material) ? m.material.map(x => mat(x.name)) : mat(m.material.name); });
