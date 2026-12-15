@@ -15,7 +15,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MODELY = ['img/uvod-3/notebook.glb?v=1', 'img/uvod-3/growth.glb?v=1', 'img/uvod-3/digital.glb?v=1', 'img/uvod-3/products.glb?v=1'];   // pořadí jako stavy; null = dočasný předmět
 /* obrazovky v modelech: smyčka natočená z našich skutečných webů (úvodní snímek .jpg + video .mp4 ve video/uvod-3); číslo = divize, při které se přehrává */
-const OBRAZOVKY = { Screen: ['porsche', 2], Screen_Tablet: ['podpis-tablet', 3], Screen_Phone: ['podpis-telefon', 3] };
+const OBRAZOVKY = { Screen: ['porsche', 2] };      // telefon je iPhone 17 Pro Max (viz iphone níže)
 const NAHRADA = { url: 'img/3d/clarix-panely.glb?v=1', piv: ['Systems_Stack_Pivot', 'Growth_Chart_Pivot', 'Digital_Browser_Pivot', 'Products_Stack_Pivot'], clip: ['Systems_Idle', 'Growth_Idle', 'Digital_Idle', 'Products_Idle'] };
 
 const root = document.getElementById('u3');
@@ -145,6 +145,53 @@ function scene3d(canvas, root, still, thumbs) {
   /* náš znak na předmětech: w = šířka, x y z = místo v modelu, naklon = sklon plochy, vpredu = na přední straně (jinak se dívá dozadu) */
   const znak = (kam, w, x, y, z, naklon = 0, vpredu = false) => { const zn = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 1.141), new THREE.MeshBasicMaterial({ transparent: true, toneMapped: false })); zn.position.set(x, y, z); zn.rotation.set(-naklon, vpredu ? 0 : Math.PI, 0); zn.renderOrder = vpredu ? 1 : 0; zn.visible = false; kam.add(zn);
     tex.load('img/uvod-3/znak.svg', t => { t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = R.capabilities.getMaxAnisotropy(); zn.material.map = t; zn.material.needsUpdate = true; zn.visible = true; if (hotovo) snaps(); draw(); }); return zn; };
+  /* Products: místo obecného telefonu ve stojanu iPhone 17 Pro Max. Tvar: „iPhone 17 Pro Max“, autor MajdyModels (sketchfab.com/MG990), licence CC BY 4.0;
+     upraveno: bez původní tapety (na displeji naše video), stříbrné tělo místo oranžového, na zádech náš znak.
+     V modelu kouká displej k -X, výška je Y: otočím ho čelem k nám, nakloním jako stojan a postavím do jeho drážky. */
+  /* displeje iPhonu a iPadu: původní mapování obrázku sedí na jejich tapetu, ne na naše video. Nové mapování přes celou plochu displeje:
+     ou, ov = osy modelu pro šířku a výšku; u1 = kolik šířky videa je vidět (zbytek se ořízne vpravo, kde je video prázdné);
+     nahore = pruh nahoře pod výřezem fotoaparátu (vyplní ho tmavá horní hrana videa), video pak sahá až dolů. Plocha je v modelu otočená dovnitř. */
+  const displej = (m, ou, ov, u1, nahore) => { const P = m.geometry.attributes.position, uv = new Float32Array(P.count * 2), p = new THREE.Vector3(); m.geometry.computeBoundingBox(); const { min, max } = m.geometry.boundingBox, su = max[ou] - min[ou], sv = max[ov] - min[ov];
+    for (let i = 0; i < P.count; i++) { p.fromBufferAttribute(P, i); uv[i * 2] = (max[ou] - p[ou]) / su * u1; uv[i * 2 + 1] = ((max[ov] - p[ov]) / sv - nahore) / (1 - nahore); }
+    m.geometry.setAttribute('uv', new THREE.BufferAttribute(uv, 2)); };
+  const telo = new THREE.MeshPhysicalMaterial({ color: '#d9dde4', roughness: .32, metalness: .85, clearcoat: .4, clearcoatRoughness: .2 });      // stříbrné tělo iPhonu i iPadu
+  /* stojan Products je tenčí než v modelu: o DOK nižší; dok se zmáčkne, všechno na něm sjede dolů */
+  const dily = s => (s.children.length === 1 ? s.children[0] : s).children.slice();      // díly modelu (v GLB jsou pod jedním kořenem)
+  const DOK = .05;
+  const tenciDok = s => { const dok = /^(Ceramic_family_dock|Dock_edge_illumination|Tablet_dock_recess|Phone_dock_recess)$/, k = (.136 - DOK) / .136;
+    dily(s).forEach(o => { if (dok.test(o.name)) { o.scale.y *= k; o.position.y *= k; } else o.position.y -= DOK; }); };
+  /* Products: místo obecného tabletu iPad mini 6. Tvar: „iPad Mini 6 2021“, autor DatSketch (sketchfab.com/DatSketch), licence CC BY 4.0;
+     upraveno: bez loga a původního obrázku na displeji (je tam naše video), stříbrné tělo, na zádech náš znak. Displej v modelu kouká k -Z. */
+  const ipad = kam => loader.load('img/uvod-3/ipad.glb?v=1', t => {
+    ['Tablet_aluminium_frame', 'Tablet_ceramic_rear', 'Tablet_smoked_front', 'Screen_Tablet'].forEach(n => { const o = kam.getObjectByName(n); if (o) o.visible = false; });
+    const ip = t.scene, w = new THREE.Group();
+    ip.traverse(m => { if (!m.isMesh) return; const n = m.material.name;
+      if (n === 'Screen') { displej(m, 'x', 'y', .835, 0); obrazovka(m, ['podpis-tablet', 3]); m.material.side = THREE.DoubleSide; }
+      else if (n === 'BaseColorLogo') m.visible = false;
+      else if (/^BaseColor/.test(n)) m.material = telo;
+      else if (m.material.transparent) m.material.depthWrite = false; });
+    znak(ip, .2, 0, -.118, .0345, 0, true);
+    ip.rotation.y = Math.PI; w.add(ip); w.rotation.x = -.171; w.scale.setScalar(.85); w.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(w); w.position.set(.09 - (b.min.x + b.max.x) / 2, .138 - DOK - b.min.y, -.1 - (b.min.z + b.max.z) / 2); kam.add(w);
+    if (hotovo) snaps(); draw(); }, undefined, e => console.warn('Úvod 3: iPad se nenačetl', e));
+  /* monitor (Digital): nižší kulatý podstavec a tenčí noha. Podstavec se zmáčkne o NOHA, vše nad ním sjede dolů; noha se zúží kolem své osy */
+  const NOHA = .028;
+  const monitorStojan = s => { const k = (.07 - NOHA) / .07;
+    dily(s).forEach(o => { if (o.name === 'Ceramic_foot') { o.scale.y *= k; return; } o.position.y -= NOHA;
+      if (o.name === 'Sculpted_aluminium_support') { const P = o.geometry.attributes.position, v = new THREE.Vector3(); let dolu = new THREE.Vector3(), nahoru = new THREE.Vector3(), nd = 0, nh = 0;
+        for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); if (v.y < .1) { dolu.add(v); nd++; } else if (v.y > .44) { nahoru.add(v); nh++; } }
+        dolu.divideScalar(nd || 1); nahoru.divideScalar(nh || 1); const osa = nahoru.clone().sub(dolu).normalize(), q = new THREE.Vector3();
+        for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(dolu); const t = v.dot(osa); q.copy(osa).multiplyScalar(t); v.sub(q).multiplyScalar(.62).add(q).add(dolu); P.setXYZ(i, v.x, v.y, v.z); }
+        P.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
+        const kloub = s.getObjectByName('Support_hinge'), sk = s.getObjectByName('Curved_ceramic_display_shell'); if (kloub && sk) { kloub.geometry.computeBoundingBox(); sk.geometry.computeBoundingBox(); const dz = sk.geometry.boundingBox.min.z + .008 - kloub.geometry.boundingBox.max.z; o.position.z += dz; kloub.position.z += dz; } } }); };      // noha i kloub se přisunou, aby se kloub dotkl zad displeje
+  const iphone = kam => loader.load('img/uvod-3/iphone.glb?v=1', t => {
+    ['Phone_aluminium_frame', 'Phone_ceramic_rear', 'Phone_smoked_front', 'Screen_Phone'].forEach(n => { const o = kam.getObjectByName(n); if (o) o.visible = false; });
+    const ip = t.scene, w = new THREE.Group();
+    ip.traverse(m => { if (!m.isMesh) return; const n = m.material.name; if (n === 'screen.001') { displej(m, 'y', 'z', 1, .062); obrazovka(m, ['podpis-telefon', 3]); m.material.side = THREE.DoubleSide; } else if (/^(basecolor|metalframe|backpanel|Material\.005)/.test(n)) m.material = telo; else if (m.material.transparent) m.material.depthWrite = false; });      // průhledné sklo nesmí zakrýt znak
+    const zn = znak(ip, .24, .0535, -.178, -.1217); zn.rotation.set(0, Math.PI / 2, 0);      // přesně přes jablko na zádech
+    ip.rotation.y = Math.PI / 2; w.add(ip); w.rotation.x = -.171; w.scale.setScalar(.32); w.updateMatrixWorld(true);
+    const b = new THREE.Box3().setFromObject(w); w.position.set(-.39 - (b.min.x + b.max.x) / 2, .124 - DOK - b.min.y, .132 - (b.min.z + b.max.z) / 2); kam.add(w);
+    if (hotovo) snaps(); draw(); }, undefined, e => console.warn('Úvod 3: iPhone se nenačetl', e));
   /* Systems: notebook s vaším CRM. Tvar: „Macbook Pro ProledXDR 4K“, autor Adreamyouvehadbefore (sketchfab.com/Adreamyouvehadbefore), licence CC BY 4.0;
      upraveno: bez loga, popisků kláves a drobných dílů, vlastní tmavý materiál, na displeji naše obrazovka */
   const notebook = g => { const hlinik = new THREE.MeshPhysicalMaterial({ color: '#34373f', roughness: .34, metalness: .85, clearcoat: .3, clearcoatRoughness: .3 }), cerna = new THREE.MeshPhysicalMaterial({ color: '#05070d', roughness: .12, clearcoat: 1 }),
@@ -181,9 +228,9 @@ function scene3d(canvas, root, still, thumbs) {
       if (OBRAZOVKY[m.name]) obrazovka(m, OBRAZOVKY[m.name]);
       else if (m.material.name === 'Accent_Blue') m.material = line;                 // svítící linky berou barvu divize
       else if (m.material.name === 'Glass_Clear') m.material = sklo; });
-    if (i === 1) rozhybejRust(g.scene);
-    if (i === 2) znak(g.scene, .15, 0, .73, -.1345);      // monitor: znak uprostřed zad, nad stojanem
-    if (i === 3) { znak(g.scene, .2, .09, .56, -.1285, .171); znak(g.scene, .1, -.39, .41, .0995, .171); znak(g.scene, .062, .47, .396, .1955, .14, true); }      // záda tabletu, záda telefonu, prostřední dlaždice
+    if (i === 1) { dily(g.scene).forEach(o => { if (o.name === 'Oval_ceramic_foundation') { o.scale.y = .62; o.position.y = .13 * (1 - .62); } }); rozhybejRust(g.scene); }      // Growth: nižší kulatý podstavec (ztenčí se zespodu, sloupce stojí dál na jeho horní ploše)
+    if (i === 2) { monitorStojan(g.scene); znak(g.scene, .15, 0, .73 - NOHA, -.1345); }      // monitor: znak uprostřed zad, nad stojanem
+    if (i === 3) { tenciDok(g.scene); znak(g.scene, .062, .47, .396 - DOK, .1955, .14, true); iphone(g.scene); ipad(g.scene); }      // záda tabletu, prostřední dlaždice; místo obecného telefonu iPhone
     place(O[i], g.scene, .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
   Promise.all(vlastni).then(ok => { if (ok.every(Boolean)) return;
     loader.load(NAHRADA.url, g => { ok.forEach((have, i) => { if (have) return; const piv = g.scene.getObjectByName(NAHRADA.piv[i]); if (!piv) { done(); return; }
