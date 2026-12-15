@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Návrh – Co potřebujete?</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300..800&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,sans-serif;color:#0a1130;background:#eef2fa;-webkit-font-smoothing:antialiased}
+.pozn{font:500 12px/1.4 'Roboto Mono',monospace;letter-spacing:.08em;text-transform:uppercase;color:#7a8299;text-align:center;padding:28px 20px 0}
+
+/* ===== sekce: navazuje na úvod (stejné pozadí, barvy divizí, okno prohlížeče) ===== */
+.cp{--acc:#0f57ff;--acc2:#3c90ff;position:relative;overflow:hidden;padding:clamp(72px,10vw,130px) clamp(20px,4vw,56px);background:radial-gradient(60% 50% at 78% 40%,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 70%),linear-gradient(#eef2fa,#e7ebf6);transition:background .6s}
+.cp[data-i="1"]{--acc:#1b9e3e;--acc2:#74d96a}
+.cp[data-i="2"]{--acc:#b81ddb;--acc2:#ee77ff}
+.cp[data-i="3"]{--acc:#0c9fb8;--acc2:#62d2e2}
+.cp__in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(40px,6vw,96px);align-items:center}
+
+.cp__k{font:500 12px/1 'Roboto Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5d6680}
+.cp__t{font-size:clamp(40px,5.2vw,76px);font-weight:600;letter-spacing:-.045em;line-height:1;margin:18px 0 18px}
+.cp__i{font-size:17px;line-height:1.55;color:#4a5370;max-width:30em}
+
+/* čtyři potřeby: řádky s tenkými linkami, otevřená má barvu své divize */
+.cp__l{margin-top:clamp(32px,4vw,52px);border-top:1px solid rgba(10,17,48,.14)}
+.r{position:relative;border-bottom:1px solid rgba(10,17,48,.14)}
+.r::before{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--acc);transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.r.is-on::before{width:100%}
+.r__b{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:grid;grid-template-columns:3.2em 1fr auto;align-items:center;gap:10px;padding:22px 0}
+.r__n{font:500 12px 'Roboto Mono',monospace;color:#8a92a8;transition:color .4s}
+.r__h{font-size:clamp(20px,1.9vw,27px);font-weight:600;letter-spacing:-.025em;color:#8a92a8;transition:color .4s}
+.r:hover .r__h,.r.is-on .r__h{color:#0a1130}
+.r.is-on .r__n{color:var(--acc)}
+.r__d{width:10px;height:10px;border-radius:50%;background:#c6cbda;transition:background .4s,box-shadow .4s}
+.r.is-on .r__d{background:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 18%,transparent),0 0 18px var(--acc2)}
+.r__o{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.7,.2,1)}
+.r.is-on .r__o{grid-template-rows:1fr}
+.r__o>div{overflow:hidden;padding-left:3.2em}
+.r__p{font-size:15.5px;line-height:1.55;color:#4a5370;max-width:34em}
+.r__s{font-size:14px;color:#0a1130;margin:12px 0 0;line-height:1.8}
+.r__s span+span::before{content:"·";margin:0 .6em;color:#a3aabd}
+.r__a{display:inline-flex;gap:8px;align-items:center;margin:16px 0 24px;font-size:14px;font-weight:600;color:var(--acc);text-decoration:none}
+.r__a i{transition:translate .3s}.r__a:hover i{translate:3px -3px}
+
+/* vpravo: stejné okno jako v úvodu, adresa se píše, uvnitř ukázka práce divize */
+.w{position:relative}
+.w__win{position:relative;border-radius:22px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 40px 80px -40px rgba(30,45,100,.45),0 10px 30px -18px rgba(30,45,100,.3);backdrop-filter:blur(14px);padding:10px;transition:translate .6s}
+.w__bar{display:flex;align-items:center;gap:14px;height:38px;padding:0 12px;border-radius:14px;background:#eceef5;font-size:13px;color:#59627c}
+.w__tl{display:flex;gap:6px}.w__tl i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.w__tl i:nth-child(2){background:#febc2e}.w__tl i:nth-child(3){background:#28c840}
+.w__u{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;height:26px;border-radius:8px;background:#f8f9fd;font-weight:500;margin-right:30px;min-width:0}
+.w__u svg{width:12px;height:12px;flex:none}
+.w__k{width:1px;height:13px;background:currentColor;margin-left:-4px;opacity:0}
+.w.is-pise .w__k{opacity:1}
+.w__scr{position:relative;margin-top:10px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b1020}
+.w__scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;scale:1.04;transition:opacity .6s,scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.w__scr img.is-on{opacity:1;scale:1}
+.w__ring{position:absolute;left:8%;right:8%;bottom:-46px;height:60px;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--acc2) 55%,transparent),transparent);filter:blur(6px);z-index:-1;transition:background .6s}
+.w__tag{position:absolute;left:22px;bottom:22px;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);font-size:13px;font-weight:600;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}
+.w__tag i{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+
+@media (max-width:900px){
+  .cp__in{grid-template-columns:1fr}
+  .w{order:-1;max-width:560px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<p class="pozn">Náhled · nová podoba sekce „Co potřebujete?“ · najeď nebo klikni na řádky</p>
+
+<section class="cp" id="sluzby" data-i="0">
+ <div class="cp__in">
+  <div>
+   <p class="cp__k">Divize CLARIX</p>
+   <h2 class="cp__t">Co potřebujete?</h2>
+   <p class="cp__i">Čtyři divize, jeden tým. Web, reklamu, poptávky i&nbsp;systém, který se o&nbsp;ně postará, umíme propojit do jednoho celku.</p>
+   <div class="cp__l">
+    <div class="r is-on"><button class="r__b" type="button" aria-expanded="true"><span class="r__n">01</span><span class="r__h">Systém nebo aplikace na míru</span><i class="r__d"></i></button>
+     <div class="r__o"><div><p class="r__p">Infrastruktura, která šetří čas, eliminuje lidské chyby a&nbsp;dává managementu přehled nad každým procesem.</p><p class="r__s"><span>CRM a&nbsp;ERP</span><span>Firemní software</span><span>Mobilní aplikace</span><span>Integrace</span><span>AI na míru</span></p><a class="r__a" href="systems.html">CLARIX Systems <i>↗</i></a></div></div></div>
+    <div class="r"><button class="r__b" type="button" aria-expanded="false"><span class="r__n">02</span><span class="r__h">Víc zákazníků a&nbsp;poptávek</span><i class="r__d"></i></button>
+     <div class="r__o"><div><p class="r__p">Propojíme analýzu firmy, trhu a&nbsp;konkurence s&nbsp;konkrétním plánem růstu. Z&nbsp;reklamního rozpočtu vytěžíme víc.</p><p class="r__s"><span>Business Growth</span><span>Lead Generation</span><span>Kampaně</span><span>Kreativa</span><span>Analytika</span></p><a class="r__a" href="growth.html">CLARIX Growth <i>↗</i></a></div></div></div>
+    <div class="r"><button class="r__b" type="button" aria-expanded="false"><span class="r__n">03</span><span class="r__h">Nový web nebo e-shop</span><i class="r__d"></i></button>
+     <div class="r__o"><div><p class="r__p">Rychlé, srozumitelné weby, kterým rozumí vyhledávače i&nbsp;AI asistenti.</p><p class="r__s"><span>Weby</span><span>E-commerce</span><span>SEO a&nbsp;AI vyhledávání</span><span>UX/UI</span><span>Audity</span></p><a class="r__a" href="digital.html">CLARIX Digital <i>↗</i></a></div></div></div>
+    <div class="r"><button class="r__b" type="button" aria-expanded="false"><span class="r__n">04</span><span class="r__h">Hotový software pro firmu</span><i class="r__d"></i></button>
+     <div class="r__o"><div><p class="r__p">Vlastní software CLARIX, postavený na zkušenostech z&nbsp;projektů na míru.</p><p class="r__s"><span>CLARIX Signature</span><span>LEAD HUNTERS</span><span>CLARIX Commander</span></p><a class="r__a" href="products.html">CLARIX Products <i>↗</i></a></div></div></div>
+   </div>
+  </div>
+
+  <div class="w" aria-hidden="true">
+   <div class="w__win">
+    <div class="w__bar"><span class="w__tl"><i></i><i></i><i></i></span><span class="w__u"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w__url">clarix.cz/clarix-systems</span><i class="w__k"></i></span></div>
+    <div class="w__scr">
+     <img class="is-on" src="img/uvod-3/systems.jpg" alt="">
+     <img src="img/uvod-3/growth.jpg" alt="">
+     <img src="img/uvod-3/digital.jpg" alt="">
+     <img src="img/uvod-3/products.jpg" alt="">
+     <span class="w__tag"><i></i><span class="w__tn">CLARIX Systems</span></span>
+    </div>
+   </div>
+   <div class="w__ring"></div>
+  </div>
+ </div>
+</section>
+
+<script>
+const sec = document.querySelector('.cp'), rows = [...sec.querySelectorAll('.r')], imgs = [...sec.querySelectorAll('.w__scr img')], url = sec.querySelector('.w__url'), win = sec.querySelector('.w'), tn = sec.querySelector('.w__tn');
+const A = ['systems', 'growth', 'digital', 'products'].map(a => 'clarix.cz/clarix-' + a), N = ['CLARIX Systems', 'CLARIX Growth', 'CLARIX Digital', 'CLARIX Products'];
+const klid = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = 0, id = 0;
+const napis = i => { const cil = A[i], my = ++id; if (klid) { url.textContent = cil; return; } win.classList.add('is-pise');
+  const k = () => { if (my !== id) return; const t = url.textContent;
+    if (!cil.startsWith(t)) { url.textContent = t.length > 9 ? t.slice(0, -1) : 'clarix.cz'; setTimeout(k, 20); }
+    else if (t !== cil) { url.textContent = cil.slice(0, t.length + 1); setTimeout(k, 40 + Math.random() * 50); }
+    else win.classList.remove('is-pise'); }; k(); };
+const vyber = i => { if (i === cur) return; cur = i; sec.dataset.i = i; tn.textContent = N[i];
+  rows.forEach((r, k) => { r.classList.toggle('is-on', k === i); r.querySelector('.r__b').setAttribute('aria-expanded', k === i); });
+  imgs.forEach((m, k) => m.classList.toggle('is-on', k === i)); napis(i); };
+rows.forEach((r, i) => { r.querySelector('.r__b').addEventListener('click', () => vyber(i)); r.addEventListener('mouseenter', () => matchMedia('(hover:hover)').matches && vyber(i)); });
+</script>
+</body>
+</html>

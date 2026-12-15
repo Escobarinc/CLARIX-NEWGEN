@@ -23,3 +23,18 @@
   const uprav = () => { if (innerWidth === w && Math.abs(innerHeight - h) < 90) return; w = innerWidth; h = innerHeight;
     s.classList.toggle('dvs--st', matchMedia('(min-width:1101px) and (min-height:660px) and (prefers-reduced-motion:no-preference)').matches); podle(); window.ScrollTrigger && ScrollTrigger.refresh(); };
   addEventListener('scroll', podle, { passive: true }); addEventListener('resize', uprav); uprav(); })();
+
+/* Co potřebujete?: výběr řádku přebarví sekci, ukáže práci divize v okně a napíše její adresu písmeno po písmenu */
+(() => { const s = document.querySelector('.cp'); if (!s) return; const rows = [...s.querySelectorAll('.cp__r')], imgs = [...s.querySelectorAll('.cp__scr img')], url = s.querySelector('.cp__url'), w = s.querySelector('.cp__w'), tn = s.querySelector('.cp__tn');
+  const A = ['systems', 'growth', 'digital', 'products'].map(a => 'clarix.cz/clarix-' + a), N = ['CLARIX Systems', 'CLARIX Growth', 'CLARIX Digital', 'CLARIX Products'];
+  const klid = matchMedia('(prefers-reduced-motion: reduce)').matches; let cur = 0, id = 0;
+  const napis = i => { const cil = A[i], my = ++id; if (klid) { url.textContent = cil; return; } w.classList.add('is-pise');
+    const k = () => { if (my !== id) return; const t = url.textContent;
+      if (!cil.startsWith(t)) { url.textContent = t.length > 9 ? t.slice(0, -1) : 'clarix.cz'; setTimeout(k, 20); }
+      else if (t !== cil) { url.textContent = cil.slice(0, t.length + 1); setTimeout(k, 40 + Math.random() * 50); }
+      else w.classList.remove('is-pise'); }; k(); };
+  const vyber = i => { if (i === cur) return; cur = i; s.dataset.i = i; tn.textContent = N[i];
+    rows.forEach((r, k) => { r.classList.toggle('is-on', k === i); r.querySelector('.cp__b').setAttribute('aria-expanded', k === i); });
+    imgs.forEach((m, k) => m.classList.toggle('is-on', k === i)); napis(i); };
+  const mys = matchMedia('(hover:hover) and (pointer:fine)');
+  rows.forEach((r, i) => { r.querySelector('.cp__b').addEventListener('click', () => vyber(i)); r.addEventListener('mouseenter', () => mys.matches && vyber(i)); }); })();

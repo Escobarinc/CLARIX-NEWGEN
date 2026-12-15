@@ -22,3 +22,14 @@ Object.assign(window.CLARIX_EN_EXTRA = window.CLARIX_EN_EXTRA || {}, {"Projdeme,
 Object.assign(window.CLARIX_EN_EXTRA, {"Praha": "Prague", "Kalifornie": "California", "Otevíráme na jaře 2027": "Opening in spring 2027", "Václavské náměstí 47, Praha 1": "Václavské náměstí 47, Prague 1"});
 CLARIX_EN_EXTRA["Právě teď"] = "Right now";
 CLARIX_EN_EXTRA["Vybrané projekty"] = "Selected projects";
+
+/* Co potřebujete? (nová podoba) */
+Object.assign(window.CLARIX_EN_EXTRA, {"Divize CLARIX": "CLARIX divisions", "Co potřebujete?": "What do you need?",
+"Čtyři divize, jeden tým. Web, reklamu, poptávky i systém, který se o ně postará, umíme propojit do jednoho celku.": "Four divisions, one team. We connect your website, advertising, enquiries and the system that handles them into one whole.",
+"Systém nebo aplikace na míru": "A custom system or app", "Víc zákazníků a poptávek": "More customers and enquiries", "Nový web nebo e-shop": "A new website or e-shop", "Hotový software pro firmu": "Ready-made business software",
+"Infrastruktura, která šetří čas, eliminuje lidské chyby a dává managementu přehled nad každým procesem.": "Infrastructure that saves time, removes human error and gives management an overview of every process.",
+"Propojíme analýzu firmy, trhu a konkurence s konkrétním plánem růstu. Z reklamního rozpočtu vytěžíme víc.": "We connect an analysis of your company, market and competitors with a concrete growth plan, and get more out of your ad budget.",
+"Rychlé, srozumitelné weby, kterým rozumí vyhledávače i AI asistenti.": "Fast, clear websites that search engines and AI assistants understand.",
+"Vlastní software CLARIX, postavený na zkušenostech z projektů na míru.": "CLARIX's own software, built on experience from custom projects.",
+"CRM a ERP": "CRM and ERP", "Firemní software": "Business software", "Mobilní aplikace": "Mobile apps", "Integrace": "Integrations", "AI na míru": "Custom AI",
+"Kampaně": "Campaigns", "Kreativa": "Creative", "Analytika": "Analytics", "Weby": "Websites", "SEO a AI vyhledávání": "SEO and AI search", "Audity": "Audits"});
