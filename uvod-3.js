@@ -27,7 +27,16 @@ if (root) {
   txts.forEach((e, k) => e.setAttribute('aria-hidden', k !== 0));
 
   /* ---------- čtyři divize: stav určuje posun stránky (úvod drží nahoře a stránka projede čtyři kroky) ---------- */
-  const select = i => { if (i === cur) return; cur = i; root.dataset.i = i;
+  /* adresní řádek v okně: při změně divize se adresa smaže a napíše nová, písmeno po písmenu, jako když ji někdo ťuká */
+  const url = $('.u3__url'), ADRESY = ['clarix-systems', 'clarix-growth', 'clarix-digital', 'clarix-products'].map(a => 'clarix.cz/' + a); let psani = 0;
+  const napis = i => { if (!url) return; const cil = ADRESY[i], id = ++psani; if (still) { url.textContent = cil; return; } root.classList.add('is-pise');
+    const krok = () => { if (id !== psani) return; const t = url.textContent;
+      if (!cil.startsWith(t)) { url.textContent = t.length > 9 ? t.slice(0, -1) : 'clarix.cz'; setTimeout(krok, 22); }
+      else if (t !== cil) { url.textContent = cil.slice(0, t.length + 1); setTimeout(krok, 45 + Math.random() * 55); }
+      else root.classList.remove('is-pise'); };
+    krok(); };
+  setTimeout(() => napis(cur), 1600);
+  const select = i => { if (i === cur) return; cur = i; root.dataset.i = i; napis(i);
     [cards, ths, dots, txts, projs, pager].forEach(l => l.forEach((e, k) => e.classList.toggle('is-on', k === i))); txts.forEach((e, k) => e.setAttribute('aria-hidden', k !== i));
     if (still && three) frame(0); };
   const delka = () => wrap ? Math.max(1, wrap.offsetHeight - innerHeight) : 1, zacatek = () => wrap ? wrap.getBoundingClientRect().top + scrollY : 0;
@@ -57,7 +66,7 @@ if (root) {
     lamp.setAttribute('aria-label', document.documentElement.lang === 'en' ? (lampOn ? 'Turn evening mode off' : 'Turn evening mode on') : (lampOn ? 'Vypnout večerní režim' : 'Zapnout večerní režim')); if (still && three) three.draw(); });
 
   /* ---------- myš: náklon skla, kytka; tažení: roztočení podstavce ---------- */
-  let mx = 0, my = 0, mx0 = 0, my0 = 0, rot = .3, vel = 0, drag = null, cas = 0; const KLID = .3;
+  let mx = 0, my = 0, mx0 = 0, my0 = 0, rot = .3, vel = 0, drag = null; const TOC = Math.PI * 2 / 24;      // jedna otáčka za 24 s
   addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = root.getBoundingClientRect(); mx = Math.max(-1, Math.min(1, (e.clientX - r.left) / r.width * 2 - 1)); my = Math.max(-1, Math.min(1, (e.clientY - r.top) / r.height * 2 - 1)); }, { passive: true });
   document.addEventListener('pointerleave', () => { mx = 0; my = 0; });
   turn.addEventListener('pointerdown', e => { drag = { x: e.clientX, t: performance.now() }; vel = 0; try { turn.setPointerCapture(e.pointerId); } catch (_) {} });
@@ -66,13 +75,13 @@ if (root) {
   const drop = () => { drag = null; }; turn.addEventListener('pointerup', drop); turn.addEventListener('pointercancel', drop);
 
   /* ---------- smyčka: jedna pro náklon, podstavec, střídání i 3D ---------- */
-  let last = 0, running = false;
+  let last = 0, running = false; const ringEl = $('.u3__ring');
   const frame = dt => {
     if (!still) { mx0 += (mx - mx0) * Math.min(1, dt * 4); my0 += (my - my0) * Math.min(1, dt * 4);
       glass.style.setProperty('--ry', (mx0 * 3.2).toFixed(3) + 'deg'); glass.style.setProperty('--rx', (-my0 * 2).toFixed(3) + 'deg'); root.style.setProperty('--lean', (mx0 * 2.5).toFixed(2) + 'deg');
-      if (!drag) { cas += dt; const cil = Math.round((rot - KLID) / (Math.PI * 2)) * Math.PI * 2 + KLID + Math.sin(cas * .45) * .22;      // v klidu se předmět jen pomalu natáčí kolem hezkého pohledu zepředu; po roztočení se k němu vrátí
-        vel *= Math.exp(-dt * 1.5); if (Math.abs(vel) < 1.6) vel += (cil - rot) * dt * 2.4; rot += vel * dt; }
+      if (!drag) { vel += (TOC - vel) * Math.min(1, dt * 1.2); rot += vel * dt; }      // podstavec s předmětem se pořád pomalu točí dokola; po roztočení myší se vrátí k pomalému tempu
 }
+    if (ringEl) ringEl.style.setProperty('--toc', (180 - rot * 57.2958).toFixed(1) + 'deg');      // odlesk na prstenci jede s otáčením podstavce
     if (three) three.frame(dt, { cur, rot, mx: mx0, my: my0, lampOn });
   };
   const loop = now => { if (!running) return; requestAnimationFrame(loop); const dt = Math.min(.05, (now - last) / 1000); last = now; frame(dt); };
@@ -175,15 +184,16 @@ function scene3d(canvas, root, still, thumbs) {
     const b = new THREE.Box3().setFromObject(w); w.position.set(.09 - (b.min.x + b.max.x) / 2, .138 - DOK - b.min.y, -.1 - (b.min.z + b.max.z) / 2); kam.add(w);
     if (hotovo) snaps(); draw(); }, undefined, e => console.warn('Úvod 3: iPad se nenačetl', e));
   /* monitor (Digital): nižší kulatý podstavec a tenčí noha. Podstavec se zmáčkne o NOHA, vše nad ním sjede dolů; noha se zúží kolem své osy */
-  const NOHA = .028;
+  const NOHA = .028, TENKY = .5, PRED = .043;
   const monitorStojan = s => { const k = (.07 - NOHA) / .07;
+    dily(s).forEach(o => { if (!/^(Ceramic_foot|Sculpted_aluminium_support|Support_hinge)$/.test(o.name)) { o.scale.z = TENKY; o.position.z = PRED * (1 - TENKY); } });      // displej o polovinu tenčí (zmáčkne se k přední ploše)
     dily(s).forEach(o => { if (o.name === 'Ceramic_foot') { o.scale.y *= k; return; } o.position.y -= NOHA;
       if (o.name === 'Sculpted_aluminium_support') { const P = o.geometry.attributes.position, v = new THREE.Vector3(); let dolu = new THREE.Vector3(), nahoru = new THREE.Vector3(), nd = 0, nh = 0;
         for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i); if (v.y < .1) { dolu.add(v); nd++; } else if (v.y > .44) { nahoru.add(v); nh++; } }
         dolu.divideScalar(nd || 1); nahoru.divideScalar(nh || 1); const osa = nahoru.clone().sub(dolu).normalize(), q = new THREE.Vector3();
         for (let i = 0; i < P.count; i++) { v.fromBufferAttribute(P, i).sub(dolu); const t = v.dot(osa); q.copy(osa).multiplyScalar(t); v.sub(q).multiplyScalar(.62).add(q).add(dolu); P.setXYZ(i, v.x, v.y, v.z); }
         P.needsUpdate = true; o.geometry.computeVertexNormals(); o.geometry.computeBoundingBox(); o.geometry.computeBoundingSphere();
-        const kloub = s.getObjectByName('Support_hinge'), sk = s.getObjectByName('Curved_ceramic_display_shell'); if (kloub && sk) { kloub.geometry.computeBoundingBox(); sk.geometry.computeBoundingBox(); const dz = sk.geometry.boundingBox.min.z + .008 - kloub.geometry.boundingBox.max.z; o.position.z += dz; kloub.position.z += dz; } } }); };      // noha i kloub se přisunou, aby se kloub dotkl zad displeje
+        const kloub = s.getObjectByName('Support_hinge'), sk = s.getObjectByName('Curved_ceramic_display_shell'); if (kloub && sk) { kloub.geometry.computeBoundingBox(); const c = kloub.geometry.boundingBox.getCenter(new THREE.Vector3()); kloub.geometry.translate(-c.x, -c.y, -c.z).scale(.5, .55, .55).translate(c.x, c.y, c.z); kloub.geometry.computeBoundingBox(); kloub.geometry.computeBoundingSphere(); sk.geometry.computeBoundingBox(); const dz = sk.position.z + sk.geometry.boundingBox.min.z * sk.scale.z + .006 - kloub.geometry.boundingBox.max.z; o.position.z += dz; kloub.position.z += dz; } } }); };      // noha i kloub se přisunou, aby se kloub dotkl zad displeje
   const iphone = kam => loader.load('img/uvod-3/iphone.glb?v=1', t => {
     ['Phone_aluminium_frame', 'Phone_ceramic_rear', 'Phone_smoked_front', 'Screen_Phone'].forEach(n => { const o = kam.getObjectByName(n); if (o) o.visible = false; });
     const ip = t.scene, w = new THREE.Group();
@@ -229,7 +239,7 @@ function scene3d(canvas, root, still, thumbs) {
       else if (m.material.name === 'Accent_Blue') m.material = line;                 // svítící linky berou barvu divize
       else if (m.material.name === 'Glass_Clear') m.material = sklo; });
     if (i === 1) { dily(g.scene).forEach(o => { if (o.name === 'Oval_ceramic_foundation') { o.scale.y = .62; o.position.y = .13 * (1 - .62); } }); rozhybejRust(g.scene); }      // Growth: nižší kulatý podstavec (ztenčí se zespodu, sloupce stojí dál na jeho horní ploše)
-    if (i === 2) { monitorStojan(g.scene); znak(g.scene, .15, 0, .73 - NOHA, -.1345); }      // monitor: znak uprostřed zad, nad stojanem
+    if (i === 2) { monitorStojan(g.scene); znak(g.scene, .15, 0, .73 - NOHA, PRED + (-.1345 - PRED) * TENKY); }      // monitor: znak uprostřed zad, nad stojanem
     if (i === 3) { tenciDok(g.scene); znak(g.scene, .062, .47, .396 - DOK, .1955, .14, true); iphone(g.scene); ipad(g.scene); }      // záda tabletu, prostřední dlaždice; místo obecného telefonu iPhone
     place(O[i], g.scene, .8); if (nb) { O[i].fit.position.z -= .3; O[i].fit.position.y += .06; } if (g.animations.length) { O[i].mixer = new THREE.AnimationMixer(g.scene); g.animations.forEach(a => O[i].mixer.clipAction(a).play()); } done(); res(true); }, undefined, e => { console.warn('Úvod 3: model se nenačetl', u, e); res(false); })) : Promise.resolve(false));
   Promise.all(vlastni).then(ok => { if (ok.every(Boolean)) return;

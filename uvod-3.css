@@ -375,3 +375,14 @@
   .u3__adr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;padding:.3em;background:conic-gradient(from var(--uhel),transparent 0 62%,color-mix(in srgb,var(--acc) 35%,transparent) 76%,var(--acc) 92%,#fff 99%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:u3linka 10s linear 3.2s infinite}
 }
 @keyframes u3linka{0%{--uhel:0deg;opacity:0}2%{opacity:1}26%{opacity:1}30%{--uhel:420deg;opacity:0}100%{--uhel:420deg;opacity:0}}
+
+/* adresní řádek: psaná adresa divize a blikající kurzor při psaní */
+.u3__url{white-space:nowrap;overflow:hidden;text-overflow:clip;min-width:0}
+.u3__addr{min-width:0;overflow:hidden}
+.u3__kurzor{width:.08em;height:1.05em;margin-left:-.4em;background:currentColor;opacity:0}
+.u3.is-pise .u3__kurzor{opacity:1;animation:none}
+.u3:not(.is-pise) .u3__kurzor{animation:u3kurzor 1.05s steps(1) 3}
+@keyframes u3kurzor{50%{opacity:1}}
+/* prstenec pod podstavcem: po obvodu jede světelný odlesk spolu s otáčením podstavce (úhel --toc nastavuje skript) */
+.u3__ring::after{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--toc,180deg),rgba(255,255,255,0) 0 76%,rgba(255,255,255,.55) 91%,#fff 96.5%,rgba(255,255,255,0) 100%);-webkit-mask:url(img/uvod-3/prstenec.webp) center/100% 100% no-repeat;mask:url(img/uvod-3/prstenec.webp) center/100% 100% no-repeat;mix-blend-mode:plus-lighter;opacity:.9}
+@media (prefers-reduced-motion:reduce){.u3__ring::after{display:none}}
