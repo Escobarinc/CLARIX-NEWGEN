@@ -373,7 +373,7 @@
 @media (max-width:359px){.kde{grid-template-columns:1fr}}
 
 /* ===== Co potřebujete? – navazuje na úvod: stejné pozadí, barvy divizí a okno prohlížeče s psanou adresou ===== */
-.cp{--acc:#0f57ff;--acc2:#3c90ff;position:relative;overflow:hidden;padding:clamp(72px,10vw,130px) clamp(20px,4vw,56px);color:#0a1130;background:radial-gradient(60% 50% at 78% 45%,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 70%),linear-gradient(#eef2fa,#e7ebf6);transition:background .6s}
+.cp{--acc:#0f57ff;--acc2:#3c90ff;position:relative;overflow:clip;padding:clamp(72px,10vw,130px) clamp(20px,4vw,56px);color:#0a1130;background:radial-gradient(60% 50% at 78% 45%,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 70%),linear-gradient(#eef2fa,#e7ebf6);transition:background .6s}
 .cp[data-i="1"]{--acc:#1b9e3e;--acc2:#74d96a}.cp[data-i="2"]{--acc:#b81ddb;--acc2:#ee77ff}.cp[data-i="3"]{--acc:#0c9fb8;--acc2:#62d2e2}
 .cp__in{max-width:1320px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(40px,6vw,96px);align-items:center}
 .cp__k{font:500 12px/1 'Roboto Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:#5d6680}
@@ -407,7 +407,7 @@
 .cp__u svg{width:12px;height:12px;flex:none}
 .cp__kz{width:1px;height:13px;background:currentColor;margin-left:-4px;opacity:0}
 .cp__w.is-pise .cp__kz{opacity:1}
-.cp__scr{position:relative;margin-top:10px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b1020}
+.cp__scr{position:relative;margin-top:10px;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:#0b1020;container-type:inline-size}
 .cp__scr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;scale:1.04;transition:opacity .6s,scale 1.2s cubic-bezier(.2,.7,.2,1)}
 .cp__scr img.is-on{opacity:1;scale:1}
 .cp__scr img[src*="cp-digital"]{object-position:center}
@@ -418,3 +418,80 @@
 @media (max-width:900px){.cp__in{grid-template-columns:1fr}.cp__w{order:-1;max-width:560px;width:100%}}
 @media (max-width:420px){.cp__b{grid-template-columns:2.4em 1fr auto}.cp__o>div{padding-left:2.4em}.cp__tag{left:12px;bottom:12px;font-size:12px}}
 @media (prefers-reduced-motion:reduce){.cp,.cp *{transition:none!important}}
+
+/* okno: každá divize má živý obsah – video CRM, analytický přehled, jezdící Porsche, rolování webu Signature */
+.cp__item{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top left;opacity:0;scale:1.04;transition:opacity .6s,scale 1.2s cubic-bezier(.2,.7,.2,1)}
+.cp__item.is-on{opacity:1;scale:1}
+.cp__vid--contain{object-fit:contain;object-position:center;background:#efefef}
+.cp__roll{overflow:hidden;background:#0f1a2b}
+.cp__roll img{display:block;width:100%;height:auto}
+.cp__roll.is-on img{animation:cproll 26s cubic-bezier(.45,0,.4,1) 1.2s infinite alternate}
+@keyframes cproll{0%,6%{translate:0 0}94%,100%{translate:0 calc(-100% + 62.5cqw)}}
+/* analytický přehled Growth (vymyšlená data) – vše v jednotkách šířky okna, takže sedí na monitoru i na mobilu */
+.gd{position:absolute;inset:0;background:#f6f8fb;color:#0a1130;padding:2.6cqw 3cqw;display:grid;grid-template-rows:auto auto 1fr auto;gap:2cqw;font-size:1.55cqw;line-height:1.25}
+.gd__top{display:flex;align-items:center;gap:1.6cqw}
+.gd__logo{display:flex;align-items:center;gap:.8cqw;font-weight:700;font-size:1.9cqw}
+.gd__logo i{width:2.6cqw;height:2.6cqw;border-radius:.7cqw;background:linear-gradient(135deg,#74d96a,#1b9e3e)}
+.gd__per{color:#6b7389}
+.gd__live{margin-left:auto;display:flex;align-items:center;gap:.6cqw;font-weight:600;color:#1b9e3e;background:#e3f6e7;padding:.5cqw 1.2cqw;border-radius:99px}
+.gd__live i{width:.9cqw;height:.9cqw;border-radius:50%;background:#1b9e3e;animation:gdpuls 1.6s infinite}
+@keyframes gdpuls{50%{opacity:.25}}
+.gd__kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw}
+.gd__kpi>div,.gd__box,.gd__feed{background:#fff;border-radius:1.4cqw;box-shadow:0 0 0 1px rgba(10,17,48,.06),0 .6cqw 1.6cqw -1cqw rgba(10,17,48,.18)}
+.gd__kpi>div{padding:1.4cqw 1.6cqw;display:grid;gap:.4cqw}
+.gd__kpi span,.gd__h{color:#6b7389;font-size:1.35cqw}
+.gd__kpi b{font-size:3.1cqw;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.gd__kpi em{font-style:normal;font-weight:600;font-size:1.3cqw;color:#1b9e3e}
+.gd__row{display:grid;grid-template-columns:1.55fr 1fr;gap:1.4cqw;min-height:0}
+.gd__box{padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:1cqw;min-height:0}
+.gd__ch svg{flex:1;width:100%;min-height:0;overflow:visible}
+.gd__grid path{stroke:rgba(10,17,48,.08);stroke-width:1;vector-effect:non-scaling-stroke}
+.gd__ln{fill:none;stroke:#1b9e3e;stroke-width:2.4;vector-effect:non-scaling-stroke;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1}
+.gd__ar{opacity:0}
+.gd__pt{fill:#1b9e3e;opacity:0}
+.gd__kan p{display:grid;grid-template-columns:7.5cqw 1fr 3.6cqw;align-items:center;gap:1cqw;font-size:1.35cqw}
+.gd__kan i{height:.9cqw;border-radius:99px;background:#edf0f5;overflow:hidden}
+.gd__kan i b{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#74d96a,#1b9e3e)}
+.gd__kan em{font-style:normal;font-weight:600;text-align:right}
+.gd__feed{padding:1.2cqw 1.6cqw}
+.gd__feed ul{list-style:none;padding:0;margin:.8cqw 0 0;display:grid;gap:.7cqw}
+.gd__feed li{display:grid;grid-template-columns:1cqw 1fr auto auto;align-items:center;gap:1.2cqw;opacity:0;translate:0 .8cqw}
+.gd__feed li i{width:.9cqw;height:.9cqw;border-radius:50%;background:#1b9e3e}
+.gd__feed li span,.gd__feed time{color:#6b7389;font-size:1.3cqw}
+.cp__dash.is-hraje .gd__ln{transition:stroke-dashoffset 1.8s cubic-bezier(.4,0,.2,1) .3s;stroke-dashoffset:0}
+.cp__dash.is-hraje .gd__ar{transition:opacity 1s 1.2s;opacity:1}
+.cp__dash.is-hraje .gd__pt{transition:opacity .4s 2s;opacity:1;animation:gdpuls 1.6s 2.2s infinite}
+.cp__dash.is-hraje .gd__kan i b{transition:width 1.2s cubic-bezier(.2,.7,.2,1);width:var(--w)}
+.cp__dash.is-hraje .gd__kan p:nth-child(3) b{transition-delay:.12s}.cp__dash.is-hraje .gd__kan p:nth-child(4) b{transition-delay:.24s}.cp__dash.is-hraje .gd__kan p:nth-child(5) b{transition-delay:.36s}
+.cp__dash.is-hraje .gd__feed li{transition:opacity .5s,translate .5s;opacity:1;translate:0 0}
+.cp__dash.is-hraje .gd__feed li:nth-child(1){transition-delay:1.4s}.cp__dash.is-hraje .gd__feed li:nth-child(2){transition-delay:1.7s}.cp__dash.is-hraje .gd__feed li:nth-child(3){transition-delay:2s}
+@media (prefers-reduced-motion:reduce){.cp__roll.is-on img{animation:none}.gd__ln{stroke-dashoffset:0}.gd__ar,.gd__pt,.gd__feed li{opacity:1;translate:none}.gd__kan i b{width:var(--w)}}
+.cp__scr .cp__roll img{position:static;inset:auto;height:auto;opacity:1;scale:none;object-fit:initial;transition:none}
+.cp__tag{transition:opacity .4s}.cp[data-i="1"] .cp__tag{opacity:0}
+
+/* na počítači: sekce se při rolování zastaví a nabídky 01–04 se otevírají jedna po druhé */
+.cp--st{height:400vh;padding:0}
+.cp--st .cp__in{position:sticky;top:0;height:100vh;max-width:none;padding:clamp(84px,11vh,120px) max(clamp(20px,4vw,56px),calc((100% - 1320px)/2)) 3vh;align-items:start}
+.cp--st .cp__w{margin-top:0;align-self:center}
+.cp--st .cp__t{font-size:clamp(40px,min(5.2vw,8vh),76px);margin:1.6vh 0}
+.cp--st .cp__l{margin-top:clamp(18px,3.6vh,48px)}
+.cp--st .cp__b{padding:clamp(12px,2.2vh,22px) 0}
+.cp__krok{display:none}
+.cp--st .cp__krok{display:flex;gap:6px;margin-top:2.4vh}
+.cp__krok i{width:22px;height:3px;border-radius:2px;background:rgba(10,17,48,.14);transition:background .4s,width .4s}
+.cp__krok i.is-on{width:40px;background:var(--acc)}
+
+/* Projekty: zeď telefonů rovně (bez šikmého natočení), přes celou šířku */
+.rw--hero.rw--rovne .rw__plane{left:50%;width:3000px}
+@media (max-width:767px){.rw--hero.rw--rovne .rw__plane{width:1500px}}
+/* Projekty: ztmavení stejné přes celou šířku (ne tmavší vlevo), text čitelný díky tmavšímu spodku a jemnému stínu */
+.ph__card--rw[data-rw="nove"]::after{background:linear-gradient(0deg,rgba(0,0,0,.82),rgba(0,0,0,.4) 50%,rgba(0,0,0,.22))}
+.ph__card--rw[data-rw="nove"] .ph__lead p{text-shadow:0 1px 18px rgba(0,0,0,.7)}
+
+/* logo v hlavičce: znak C se jednou za čas otočí kolem svislé osy (a hned při najetí myší), nápis CLARIX stojí */
+.logo3{display:inline-flex;align-items:center;perspective:200px}
+.logo3__c{transform-origin:50% 50%;animation:logo3toc 7s cubic-bezier(.6,0,.3,1) 2s infinite}
+.nav__brand:hover .logo3__c{animation:logo3hned .9s cubic-bezier(.4,0,.2,1)}
+@keyframes logo3toc{0%,78%{transform:rotateY(0)}100%{transform:rotateY(360deg)}}
+@keyframes logo3hned{to{transform:rotateY(360deg)}}
+@media (prefers-reduced-motion:reduce){.logo3__c{animation:none!important}}

@@ -33,3 +33,8 @@ Object.assign(window.CLARIX_EN_EXTRA, {"Divize CLARIX": "CLARIX divisions", "Co 
 "Vlastní software CLARIX, postavený na zkušenostech z projektů na míru.": "CLARIX's own software, built on experience from custom projects.",
 "CRM a ERP": "CRM and ERP", "Firemní software": "Business software", "Mobilní aplikace": "Mobile apps", "Integrace": "Integrations", "AI na míru": "Custom AI",
 "Kampaně": "Campaigns", "Kreativa": "Creative", "Analytika": "Analytics", "Weby": "Websites", "SEO a AI vyhledávání": "SEO and AI search", "Audity": "Audits"});
+
+/* Co potřebujete?: analytický přehled Growth v okně */
+Object.assign(window.CLARIX_EN_EXTRA, {"Přehled kampaní · posledních 30 dní": "Campaign overview · last 30 days", "Živě": "Live", "Poptávky": "Enquiries", "Cena za poptávku": "Cost per enquiry", "Konverzní poměr": "Conversion rate", "Návratnost reklamy": "Return on ad spend",
+"Poptávky po týdnech": "Enquiries per week", "Odkud chodí": "Where they come from", "Nové poptávky": "New enquiries", "Kuchyně na míru": "Custom kitchen", "Rekonstrukce bytu": "Flat renovation", "Fotovoltaika pro firmu": "Solar panels for a business",
+"Google Ads · Brno": "Google Ads · Brno", "Meta Ads · Praha": "Meta Ads · Prague", "SEO · Olomouc": "SEO · Olomouc", "před 2 min": "2 min ago", "před 9 min": "9 min ago", "před 14 min": "14 min ago"});

@@ -168,7 +168,8 @@ function scene3d(canvas, root, still, thumbs) {
   const dily = s => (s.children.length === 1 ? s.children[0] : s).children.slice();      // díly modelu (v GLB jsou pod jedním kořenem)
   const DOK = .05;
   const tenciDok = s => { const dok = /^(Ceramic_family_dock|Dock_edge_illumination|Tablet_dock_recess|Phone_dock_recess)$/, k = (.136 - DOK) / .136;
-    dily(s).forEach(o => { if (dok.test(o.name)) { o.scale.y *= k; o.position.y *= k; } else o.position.y -= DOK; }); };
+    dily(s).forEach(o => { if (/_dock_recess$/.test(o.name)) { o.visible = false; return; }      // drážky po původním tabletu a telefonu: iPad a iPhone stojí jinde, prázdné šedé proužky schovat
+      if (dok.test(o.name)) { o.scale.y *= k; o.position.y *= k; } else o.position.y -= DOK; }); };
   /* Products: místo obecného tabletu iPad mini 6. Tvar: „iPad Mini 6 2021“, autor DatSketch (sketchfab.com/DatSketch), licence CC BY 4.0;
      upraveno: bez loga a původního obrázku na displeji (je tam naše video), stříbrné tělo, na zádech náš znak. Displej v modelu kouká k -Z. */
   const ipad = kam => loader.load('img/uvod-3/ipad.glb?v=1', t => {
