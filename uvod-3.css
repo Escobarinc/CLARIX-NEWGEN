@@ -386,3 +386,11 @@
 /* prstenec pod podstavcem: po obvodu jede světelný odlesk spolu s otáčením podstavce (úhel --toc nastavuje skript) */
 .u3__ring::after{content:"";position:absolute;inset:0;pointer-events:none;background:conic-gradient(from var(--toc,180deg),rgba(255,255,255,0) 0 76%,rgba(255,255,255,.55) 91%,#fff 96.5%,rgba(255,255,255,0) 100%);-webkit-mask:url(img/uvod-3/prstenec.webp) center/100% 100% no-repeat;mask:url(img/uvod-3/prstenec.webp) center/100% 100% no-repeat;mix-blend-mode:plus-lighter;opacity:.9}
 @media (prefers-reduced-motion:reduce){.u3__ring::after{display:none}}
+/* úvod: boční menu, karta Vybrané projekty a tečky vpravo schované na přání (rolování mezi divizemi zůstává); vrátit = smazat toto pravidlo */
+.u3 .u3__side,.u3 .u3__proj,.u3 .u3__dots{display:none!important}
+/* adresy: Praha vlevo od okna, Silicon Valley vpravo, obě ve stejné výšce (boční menu vlevo je schované) */
+@media (min-width:1240px) and (min-height:600px){
+  .u3 .u3__adr--1{left:auto;right:calc(100% + 1.2em);top:16.8em}
+  .u3 .u3__adr--2{top:16.8em}
+  .js .u3:not(.is-in) .u3__adr--1{translate:calc(100% + 2em) 0}
+}
