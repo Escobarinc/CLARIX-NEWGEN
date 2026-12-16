@@ -21,7 +21,7 @@ const TKEY = 'clarix-tema';
 const pick = () => { try { const q = new URLSearchParams(location.search).get('tema'); if (q) return q; const v = localStorage.getItem(TKEY); return v === null ? 'zlato' : v; } catch (e) { return 'zlato'; } };   // default: Gold
 let TH = null, PAL = null;
 const setTheme = n => { TH = THEMES[n] || null; PAL = TH && TH.stops.map(c => new THREE.Color(c)); };
-setTheme(pick());
+setTheme('stribro');   // na úvodu vždy stříbrná varianta
 function paint(out, h, s, l) {                 // h in 0..1 (cyclic) -> rainbow, or the theme gradient
   if (!PAL) return out.setHSL(h, s, l);
   const n = PAL.length, x = (((h % 1) + 1) % 1) * n, i = Math.floor(x) % n;
@@ -165,7 +165,7 @@ const PIECES = [
 const SEMI = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
 const hz = n => { const m = n.match(/([A-G])(#?)(\d)/); return 440 * Math.pow(2, (SEMI[m[1]] + (m[2] ? 1 : 0) + (+m[3] + 1) * 12 - 69) / 12); };
 PIECES.forEach(p => p.f = p.n.split(' ').map(hz));
-const tune = { on: 0, i: 0, last: 0, ac: null, out: null };   // melodie zapnutá hned: dlaždice hrají při přejetí myší (tlačítkem se dá vypnout)
+const tune = { on: -1, i: 0, last: 0, ac: null, out: null };   // melodie zapnutá hned: dlaždice hrají při přejetí myší (tlačítkem se dá vypnout)
 function audio() {
   if (tune.ac) return tune.ac;
   const ac = new (window.AudioContext || window.webkitAudioContext)();
@@ -259,8 +259,7 @@ function viewSwitch(canvas) {
   draw(); card.appendChild(w);
 }
 
-export function heroTiles(canvas) {
-  soundButton(canvas);
+export function heroTiles(canvas) {   // bez hudby: tlačítko se nepřidává
   const small = Math.min(innerWidth, innerHeight) < 600;
   const R = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
   /* adaptive resolution: start a bit below the screen's native density, then follow the real frame rate */
