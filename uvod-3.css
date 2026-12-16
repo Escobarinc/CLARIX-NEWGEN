@@ -450,3 +450,7 @@
 @media (min-width:1101px) and (min-height:521px),(min-width:861px) and (min-height:521px) and (orientation:landscape){
   .u3__cards,.u3__pager{zoom:var(--k,1)}
 }
+
+/* schované překvapení (party, lebka, matrix): noha police a „+“ v liště už nic nespouští. Soubory matrix.js a party.js zůstávají v záloze. */
+.u3 .u3__noha{display:none!important}
+.u3__bar .u3__plus{pointer-events:none!important;cursor:default}
