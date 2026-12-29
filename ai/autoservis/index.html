@@ -47,7 +47,7 @@
       </div>
     </div>
     <div class="film">
-      <video id="film" muted playsinline preload="auto" poster="video.jpg?v=4" src="video.mp4?v=4" aria-label="Animace: Řidič se zeptá AI, kde mu opraví auto. Špendlík skáče po domech, pak dosedne na váš servis, ten zmodrá a přijede k němu auto."></video>
+      <video id="film" muted playsinline preload="auto" poster="video.jpg?v=5" src="video.mp4?v=5" aria-label="Animace: někdo se zeptá AI na kvalitní autoservis v Brně. AI doporučí tři servisy a ukáže je na mapě, váš servis mezi nimi chybí. Potom špendlík dosedne na váš servis, ten zmodrá a přijede k němu auto."></video>
       <button id="znovu" type="button" hidden>Přehrát znovu</button>
     </div>
   </div>
@@ -110,7 +110,7 @@
   const konec = () => { b.hidden = false; };
   v.addEventListener('ended', konec);
   b.addEventListener('click', () => { b.hidden = true; v.currentTime = 0; v.play().catch(konec); });
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'konec.jpg?v=4'; b.textContent = 'Přehrát video'; konec(); return; }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'konec.jpg?v=5'; b.textContent = 'Přehrát video'; konec(); return; }
   const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); v.play().catch(() => { b.textContent = 'Přehrát video'; konec(); }); }, { threshold: .35 });
   io.observe(v);
 })();
