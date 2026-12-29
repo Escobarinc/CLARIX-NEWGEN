@@ -45,7 +45,7 @@
       <div class="lpk__a"><a class="btn btn--dark" href="#kontakt" data-b>Chci srovnání</a><a class="lpk__tel" href="tel:+420606589032">+420&nbsp;606&nbsp;589&nbsp;032</a></div>
     </div>
     <div class="film">
-      <video id="film" muted playsinline preload="auto" poster="video.jpg?v=3" src="video.mp4?v=3" aria-label="Animace: Zákazník se zeptá AI, kde koupit auto. Špendlík skáče po domech, pak dosedne na váš autosalon, ten zmodrá a přijedou k němu tři auta."></video>
+      <video id="film" muted playsinline preload="auto" poster="video.jpg?v=4" src="video.mp4?v=4" aria-label="Animace: Zákazník se zeptá AI, kde koupit auto. Špendlík skáče po domech, pak dosedne na váš autosalon, ten zmodrá a přijedou k němu tři auta."></video>
       <button id="znovu" type="button" hidden>Přehrát znovu</button>
     </div>
   </div>
@@ -108,7 +108,7 @@
   const konec = () => { b.hidden = false; };
   v.addEventListener('ended', konec);
   b.addEventListener('click', () => { b.hidden = true; v.currentTime = 0; v.play().catch(konec); });
-  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'konec.jpg?v=3'; b.textContent = 'Přehrát video'; konec(); return; }
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'konec.jpg?v=4'; b.textContent = 'Přehrát video'; konec(); return; }
   const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); v.play().catch(() => { b.textContent = 'Přehrát video'; konec(); }); }, { threshold: .35 });
   io.observe(v);
 })();
