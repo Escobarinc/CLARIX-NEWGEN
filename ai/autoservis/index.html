@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Najde ChatGPT váš autoservis? · CLARIX</title>
+<meta name="description" content="Ověříme, jestli AI řidičům doporučí váš autoservis, a řekneme vám, co s tím.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="../../img/favicon.svg">
+<link href="../../fonty/fonty.css?v=1" rel="stylesheet">
+<link rel="stylesheet" href="../../style.css?v=96">
+<link rel="stylesheet" href="../sub.css?v=51">
+<link rel="stylesheet" href="../../uvod-3.css?v=34">
+<link rel="stylesheet" href="../../uvod-3-sekce.css?v=46">
+<link rel="stylesheet" href="../lp.css?v=1">
+<script>document.documentElement.classList.replace('no-js','js')</script>
+</head>
+<body class="sub u3p lp">
+<!-- Landing page z reklamy a SMS. Není v menu, mapě webu ani ve vyhledávání. Vzhled bere ze sdílených stylů webu, vlastní je jen lp.css. -->
+<nav class="nav" id="nav">
+  <div class="nav__in">
+    <a href="../../index.html" class="nav__brand" aria-label="CLARIX – domů">
+      <span class="logo3"><img class="logo3__c" src="../../img/uvod-3/logo-c.svg?v=1" alt="" width="26" height="30"><img class="logo3__t" src="../../img/uvod-3/logo-text.svg?v=1" alt="CLARIX" width="86" height="30"></span>
+      <span class="nav__tag">Developer studio <br>we know how</span>
+    </a>
+    <div class="nav__links">
+      <div class="nav__dd"><a class="nav__link" href="../../index.html#sluzby" aria-haspopup="true"><span>Divize</span><span>Divize</span></a><div class="nav__ddm"><a href="../../systems.html">CLARIX Systems</a><a href="../../growth.html">CLARIX Growth</a><a href="../../digital.html">CLARIX Digital</a><a href="../../products.html">CLARIX Products</a></div></div><a class="nav__link" href="../../pripadove-studie.html"><span>Projekty</span><span>Projekty</span></a><a class="nav__link" aria-current="page" href="../../o-nas.html"><span>O&nbsp;nás</span><span>O&nbsp;nás</span></a>
+      <a class="nav__link" href="#kontakt"><span>Kontakt</span><span>Kontakt</span></a>
+      <a class="btn btn--dark btn--sm" href="#kontakt" data-b>Nezávazná konzultace</a>
+      <button class="nav__burger" id="burger" aria-label="Menu"><i></i><i></i></button>
+    </div>
+  </div>
+</nav>
+<div class="mmenu" id="mmenu">
+  <a href="../../systems.html">CLARIX Systems</a><a href="../../growth.html">CLARIX Growth</a><a href="../../digital.html">CLARIX Digital</a><a href="../../products.html">CLARIX Products</a><a href="../../pripadove-studie.html">Projekty a&nbsp;reference</a><a href="../../o-nas.html">O&nbsp;nás</a>
+  <a class="btn btn--dark" href="#kontakt" data-b>Nezávazná konzultace</a>
+</div>
+
+<main id="top">
+<section class="ph ph--plain">
+  <div class="ph__top"><h1 class="ph__t ph__t--sm">Najde ChatGPT váš autoservis?</h1></div>
+  <div class="lpk">
+    <div class="lpk__l">
+      <p class="lpk__p">Řidič, kterému se porouchá auto, se dnes zeptá AI a&nbsp;dostane rovnou pár servisů. Prověříme, kam ho pošle a&nbsp;jestli jste mezi nimi.</p>
+      <div class="lpk__a"><a class="btn btn--dark" href="#kontakt" data-b>Chci audit</a><a class="lpk__tel" href="tel:+420606589032">+420&nbsp;606&nbsp;589&nbsp;032</a></div>
+    </div>
+    <div class="film">
+      <video id="film" muted playsinline preload="auto" poster="video.jpg?v=3" src="video.mp4?v=3" aria-label="Animace: Řidič se zeptá AI, kde mu opraví auto. Špendlík skáče po domech, pak dosedne na váš servis, ten zmodrá a přijede k němu auto."></video>
+      <button id="znovu" type="button" hidden>Přehrát znovu</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="sec__head"><h2 class="sec__t">Proč o&nbsp;některých servisech AI mlčí</h2></div>
+  <div class="sec__body"><div class="flow">
+    <p>AI čte web jinak než člověk. Když na&nbsp;něm jasně nenajde, co opravujete, kde jste a&nbsp;kolik to stojí, servis nezná, nebo mu nevěří.</p>
+    <p>Web nové generace má přípravu na&nbsp;AI vyhledávání přímo v&nbsp;kódu a&nbsp;texty, ze&nbsp;kterých AI vytáhne přímou odpověď. Takové weby stavíme.</p>
+    <a class="btn btn--dark" href="../../weby-nove-generace.html" data-b>Weby nové generace</a>
+  </div></div>
+</section>
+
+<section class="contact" id="kontakt">
+  <canvas id="dots"></canvas>
+  <div class="contact__in">
+    <div class="contact__l">
+      <h2>Zavoláme vám a&nbsp;řekneme, jak jste na&nbsp;tom.</h2>
+      <p class="contact__lead">Před hovorem se podíváme na&nbsp;váš web a&nbsp;zeptáme se AI na&nbsp;autoservisy ve&nbsp;vašem okolí.</p>
+      <div class="contact__direct"><a href="tel:+420606589032">+420 606 589 032</a><a href="mailto:info@clarix.cz">info@clarix.cz</a></div><div class="kde"><p><span>Praha</span><b>Flow Building</b><em>Václavské náměstí&nbsp;47, Praha&nbsp;1</em></p></div>
+    </div>
+    <form class="cform" id="cform" novalidate>
+      <label><span>Jméno a&nbsp;příjmení *</span><input name="name" required autocomplete="name"></label>
+      <label><span>Telefonní číslo *</span><input name="phone" type="tel" required autocomplete="tel"></label>
+      <label><span>Web vašeho servisu (volitelné)</span><input name="company" inputmode="url" autocomplete="url" autocapitalize="none"></label>
+      <label><span>Kdy se vám hodí zavolat?</span><select name="kdy"><option>Kdykoli</option><option>Dopoledne</option><option>Odpoledne</option></select><input type="hidden" name="divize" value="AI vyhledávání: autoservis"></label>
+      <button class="btn btn--light cform__full" type="submit" data-b>Chci audit</button>
+      <p class="cform__note cform__full">Odesláním nic neobjednáváte. Podrobnosti najdete v <a href="../../zasady-ochrany-osobnich-udaju.html">Zásadách ochrany osobních údajů</a>.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot__top">
+    <div class="foot__links"><a href="../../systems.html">CLARIX Systems</a><a href="../../growth.html">CLARIX Growth</a><a href="../../digital.html">CLARIX Digital</a><a href="../../products.html">CLARIX Products</a><a href="../../pripadove-studie.html">Projekty</a><a href="../../o-nas.html">O&nbsp;nás</a><a href="#kontakt">Kontakt</a></div>
+    <div class="foot__soc"><a href="mailto:info@clarix.cz" aria-label="E-mail"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></a><a href="tel:+420606589032" aria-label="Telefon"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5h3.2l1.6 4.3-2.1 1.4a11.5 11.5 0 0 0 7.1 7.1l1.4-2.1 4.3 1.6V19a1.9 1.9 0 0 1-2 1.9A16.6 16.6 0 0 1 3.1 5.5 1.9 1.9 0 0 1 5 3.5z"/></svg></a></div>
+  </div>
+  <div class="foot__info">
+    <div>© 2026 CLARIX <br>Developer Studio</div>
+    <div>Q9-Dimensions s.r.o. <br>Nerudova 209/10, 118 00 Praha 1</div>
+    <div>IČO 29648441 · DIČ CZ29648441</div>
+    <div>Městský soud v&nbsp;Praze <br>spisová značka C 450097</div>
+    <div class="foot__legal"><a href="../../zasady-ochrany-osobnich-udaju.html">Ochrana osobních údajů</a><a href="mailto:info@clarix.cz">info@clarix.cz</a><a href="tel:+420606589032">+420 606 589 032</a></div>
+  </div>
+  <a class="n3-lg" href="../../index.html" aria-label="CLARIX – nahoru"><img src="../../img/uvod-3/logo.svg" alt="CLARIX" width="299" height="80" loading="lazy"></a>
+</footer>
+
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+<script src="../vendor/lenis.min.js"></script>
+<script src="../../main.js?v=76"></script>
+<script src="../sub.js?v=41"></script>
+<script src="../../kontakt.js?v=2"></script>
+<script>
+/* Video hraje samo bez zvuku, jednou. Kdo má omezený pohyb, uvidí jen konečný obrázek a může si ho pustit. */
+(() => {
+  const v = document.getElementById('film'), b = document.getElementById('znovu');
+  const konec = () => { b.hidden = false; };
+  v.addEventListener('ended', konec);
+  b.addEventListener('click', () => { b.hidden = true; v.currentTime = 0; v.play().catch(konec); });
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.poster = 'konec.jpg?v=3'; b.textContent = 'Přehrát video'; konec(); return; }
+  const io = new IntersectionObserver(e => { if (!e[0].isIntersecting) return; io.disconnect(); v.play().catch(() => { b.textContent = 'Přehrát video'; konec(); }); }, { threshold: .35 });
+  io.observe(v);
+})();
+</script>
+</body>
+</html>
